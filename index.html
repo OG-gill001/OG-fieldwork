@@ -683,7 +683,7 @@
     </div>
     <div class="card">
       <h2 style="margin-bottom:6px;">Import a project</h2>
-      <p class="helptext" style="margin-bottom:10px;">Takes a <span class="mono">_fieldwork.json</span> written by Export above &mdash; to move a job onto another phone, take over someone else&rsquo;s holes, or put a job back after a wipe. A job already on this phone asks before anything is replaced.</p>
+      <p class="helptext" style="margin-bottom:10px;">Takes a <span class="mono">Fieldwork Data.json</span> written by Export above &mdash; to move a job onto another phone, take over someone else&rsquo;s holes, or put a job back after a wipe. A job already on this phone asks before anything is replaced.</p>
       <input type="file" accept=".json,application/json" id="impJson">
       <p class="helptext" style="margin-top:8px;">The photographs themselves are not in the file &mdash; they stay on the phone that took them. Imported photo rows keep their captions, boreholes and depths, and print as blank boxes in the deck unless those images are already on this device.</p>
     </div>
@@ -1900,7 +1900,7 @@
     renderBoreholeDetail(b);
     document.getElementById('bhOverlay').hidden=false;
     document.getElementById('bhPdf').onclick=function(){
-      exportLogPdf([b], (b.id||'borehole')+'_log.pdf');
+      exportLogPdf([b], outName(b.id||'Borehole','pdf'));
     };
     document.getElementById('bhDup').onclick=function(){
       // The copy goes on the end and takes the next ID in the run, so the
@@ -2388,7 +2388,7 @@
     renderDcpDetail(d);
     document.getElementById('dcpOverlay').hidden=false;
     document.getElementById('dcpPdf').onclick=function(){
-      exportDcpPdf([d], (d.id||'dcp')+'_test.pdf');
+      exportDcpPdf([d], outName(d.id||'DCP','pdf'));
     };
     document.getElementById('dcpDelete').onclick=function(){
       if(confirm('Delete '+d.id+'?')){
@@ -4060,11 +4060,24 @@
       b.intervals.forEach(function(iv){ iv.descriptionResolved = iv.descManual ? iv.description : buildDescription(iv); });
     });
     out._standard='Descriptive terms per AS 1726:2017; SPT reporting per AS 1289.6.3.1; DCP per AS 1289.6.3.2';
-    doSave(projSlug()+'_fieldwork.json', JSON.stringify(out,null,2), markBackedUp);
+    doSave(outName('Fieldwork Data','json'), JSON.stringify(out,null,2), markBackedUp);
   }
-  function projSlug(){
-    return (STATE.project.jobNumber||STATE.project.projectName||'fieldwork').replace(/[^a-z0-9]+/gi,'_');
+  /* House naming: every file that leaves the app is "<job number> - <what it
+     is>", e.g. "OG-26-043 - Boreholes.pdf", and a single item carries its own
+     ID, e.g. "OG-26-043 - BH01.pdf". They land in the job folder next to
+     everything else for that job, so the number has to come first.
+     The job number keeps its hyphens - only the characters Windows and iOS
+     actually refuse in a filename are taken out. */
+  function jobTag(){
+    var j = STATE.project.jobNumber || STATE.project.projectName || 'Fieldwork';
+    return String(j)
+      .replace(/[\\\/:*?"<>|]+/g,' ')   // illegal on Windows, and iOS dislikes /
+      .replace(/[\u0000-\u001f]/g,'')   // control characters
+      .replace(/\s+/g,' ')
+      .replace(/^[\s.]+|[\s.]+$/g,'')   // Windows drops a trailing dot or space
+      || 'Fieldwork';
   }
+  function outName(what, ext){ return jobTag()+' - '+what+'.'+ext; }
   /* The text exports used to go to the CLIPBOARD on every phone. `downloads`
      is a namespace the artifact runtime provides and GitHub Pages does not,
      so on the installed app it was always null and the fallback was the only
@@ -4108,7 +4121,7 @@
   }
   document.getElementById('expPdf').addEventListener('click',function(){
     if(!STATE.boreholes.length){ toast('No boreholes to export yet'); return; }
-    exportLogPdf(STATE.boreholes, projSlug()+'_borehole_logs.pdf');
+    exportLogPdf(STATE.boreholes, outName('Boreholes','pdf'));
   });
   document.getElementById('setPdfScale').addEventListener('change',function(){
     if(!STATE.settings) STATE.settings={};
@@ -4121,7 +4134,7 @@
     toast(this.checked?'Density will be filled from DCP':'Density left to field entry only');
   });
   document.getElementById('expDcpPdf').addEventListener('click',function(){
-    exportDcpPdf(STATE.dcp, projSlug()+'_dcp_tests.pdf');
+    exportDcpPdf(STATE.dcp, outName('DCP','pdf'));
   });
   document.getElementById('expJson').addEventListener('click', exportProjectJson);
   document.getElementById('expBh').addEventListener('click',function(){
@@ -4144,7 +4157,7 @@
         'Termination: '+(b.terminationReason||'')+(b.terminationReason==='Other'?': '+b.terminationOther:''),
         '','','', b.gwEncountered?('GW at '+b.gwDepth+'m'):'GNE','','','','', b.flag?'Y':'', b.flagNote]);
     });
-    doSave(projSlug()+'_boreholes.csv', rows.map(function(r){ return r.map(csvCell).join(','); }).join('\n'));
+    doSave(outName('Boreholes','csv'), rows.map(function(r){ return r.map(csvCell).join(','); }).join('\n'));
   });
   document.getElementById('expDcp').addEventListener('click',function(){
     var maxLen=STATE.dcp.reduce(function(m,d){ return Math.max(m,d.readings.length); },0);
@@ -4159,7 +4172,7 @@
       });
       rows.push(row);
     }
-    doSave(projSlug()+'_dcp.csv', rows.map(function(r){ return r.map(csvCell).join(','); }).join('\n'));
+    doSave(outName('DCP','csv'), rows.map(function(r){ return r.map(csvCell).join(','); }).join('\n'));
   });
   document.getElementById('expSitePptx').addEventListener('click',function(){ exportDeck('site'); });
   document.getElementById('expBhPptx').addEventListener('click',function(){ exportDeck('borehole'); });
@@ -4168,7 +4181,7 @@
     STATE.photos.forEach(function(p){
       rows.push([p.deck,p.filename,p.caption,p.direction,p.boreholeId,p.depthFrom,p.depthTo,p.tray,p.flag?'Y':'',p.flagNote]);
     });
-    doSave(projSlug()+'_photos.csv', rows.map(function(r){ return r.map(csvCell).join(','); }).join('\n'));
+    doSave(outName('Photos','csv'), rows.map(function(r){ return r.map(csvCell).join(','); }).join('\n'));
   });
 
   /* ============================================================ import
@@ -4787,9 +4800,8 @@
       if(!ok) throw new Error('PowerPoint builder could not load - check your connection');
       return loadDeckImages(photos);
     }).then(function(images){
-      var job=(STATE.project.jobNumber||'photos').replace(/[^\w.-]+/g,'_');
       var p = deck==='site' ? makeSitePptx(photos, images) : makeBhPptx(photos, images);
-      var name = job+(deck==='site'?'_site_photos.pptx':'_borehole_photos.pptx');
+      var name = outName(deck==='site'?'Site Photos':'Borehole Photos','pptx');
       return p.write('blob').then(function(raw){
         // PptxGenJS hands back a plain application/zip blob. Named .pptx that
         // still reaches a phone as a zip: the share sheet refuses it and Files
