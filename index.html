@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+﻿<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="application-name" content="OG Fieldwork">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -363,7 +363,7 @@
   .interval{border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; background:var(--surface-2);}
   .interval-top{display:flex; justify-content:space-between; align-items:center;
     margin-bottom:8px; flex-wrap:wrap; gap:6px;}
-  /* "Interval 1 · 0.00-1.20 m" was being squeezed into three lines once a
+  /* "Interval 1 Â· 0.00-1.20 m" was being squeezed into three lines once a
      second button joined the row. Let the label take the whole width on a
      phone and the two buttons share the line under it. */
   .interval-top .tag{flex:1 1 100%; white-space:nowrap;}
@@ -526,7 +526,7 @@
   <div class="topbar-inner">
     <div class="mark">OG</div>
     <button class="topbar-meta" id="projectSwitchBtn" title="Switch project">
-      <div class="proj"><span id="hdrProject">New project</span><span class="caret">▾</span></div>
+      <div class="proj"><span id="hdrProject">New project</span><span class="caret">â–¾</span></div>
       <div class="job" id="hdrJob">Set up a job to begin</div>
     </button>
     <div class="savewrap">
@@ -664,21 +664,21 @@
         </select></label>
       <div class="toggle-line"><input type="checkbox" id="setAutoDensity" checked>
         <span>Fill Consistency / Relative Density from DCP blow counts</span></div>
-      <p class="helptext">Uses the bands recovered from your DCP workbook (SAND: 0–2 Loose, 3–7 Medium Dense, 8–14 Dense, 15+ Very Dense). Anything you enter as a field assessment overrides it. Clay has no correlation available, so it stays blank.</p>
+      <p class="helptext">Uses the bands recovered from your DCP workbook (SAND: 0â€“2 Loose, 3â€“7 Medium Dense, 8â€“14 Dense, 15+ Very Dense). Anything you enter as a field assessment overrides it. Clay has no correlation available, so it stays blank.</p>
     </div>
 
     <div class="card">
       <h2 style="margin-bottom:10px;">Export files</h2>
       <p class="helptext" style="margin-bottom:10px;">Raw captured data for transcription into the Opifex templates. JSON has everything; CSVs are quick spreadsheet views.</p>
       <div class="btn-row">
-        <button class="btn primary" id="expPdf">⤓ Borehole logs (.pdf)</button>
-        <button class="btn primary" id="expDcpPdf">⤓ DCP logs (.pdf)</button>
-        <button class="btn primary" id="expSitePptx">⤓ Site photos (.pptx)</button>
-        <button class="btn primary" id="expBhPptx">⤓ Borehole photos (.pptx)</button>
-        <button class="btn" id="expJson">⤓ All data (.json)</button>
-        <button class="btn" id="expBh">⤓ Boreholes (.csv)</button>
-        <button class="btn" id="expDcp">⤓ DCP (.csv)</button>
-        <button class="btn" id="expPhotos">⤓ Photos (.csv)</button>
+        <button class="btn primary" id="expPdf">â¤“ Borehole logs (.pdf)</button>
+        <button class="btn primary" id="expDcpPdf">â¤“ DCP logs (.pdf)</button>
+        <button class="btn primary" id="expSitePptx">â¤“ Site photos (.pptx)</button>
+        <button class="btn primary" id="expBhPptx">â¤“ Borehole photos (.pptx)</button>
+        <button class="btn" id="expJson">â¤“ All data (.json)</button>
+        <button class="btn" id="expBh">â¤“ Boreholes (.csv)</button>
+        <button class="btn" id="expDcp">â¤“ DCP (.csv)</button>
+        <button class="btn" id="expPhotos">â¤“ Photos (.csv)</button>
       </div>
     </div>
     <div class="card">
@@ -690,16 +690,16 @@
 
     <div class="card">
       <h2 style="margin-bottom:6px;">Storage</h2>
-      <p class="helptext" id="storageNote">Checking…</p>
+      <p class="helptext" id="storageNote">Checkingâ€¦</p>
     </div>
   </section>
 </main>
 
 <div class="overlay" id="bhOverlay" hidden>
   <div class="overlay-head">
-    <button class="btn small" data-close-overlay>← Back</button>
+    <button class="btn small" data-close-overlay>â† Back</button>
     <h2 id="bhOverlayTitle">BH01</h2>
-    <button class="btn small" id="bhPdf">⤓ PDF</button>
+    <button class="btn small" id="bhPdf">â¤“ PDF</button>
     <button class="btn small" id="bhDup" title="Copy this hole to the next ID">Duplicate</button>
     <button class="btn small danger" id="bhDelete">Delete</button>
   </div>
@@ -708,9 +708,9 @@
 
 <div class="overlay" id="dcpOverlay" hidden>
   <div class="overlay-head">
-    <button class="btn small" data-close-overlay>← Back</button>
+    <button class="btn small" data-close-overlay>â† Back</button>
     <h2 id="dcpOverlayTitle">DCP01</h2>
-    <button class="btn small" id="dcpPdf">⤓ PDF</button>
+    <button class="btn small" id="dcpPdf">â¤“ PDF</button>
     <button class="btn small danger" id="dcpDelete">Delete</button>
   </div>
   <div id="dcpOverlayBody"></div>
@@ -718,7 +718,7 @@
 
 <div class="overlay" id="projOverlay" hidden>
   <div class="overlay-head">
-    <button class="btn small" data-close-overlay>← Back</button>
+    <button class="btn small" data-close-overlay>â† Back</button>
     <h2 style="font-family:inherit;">Projects</h2>
     <button class="btn small primary" id="newProjectBtn">+ New</button>
   </div>
@@ -756,69 +756,69 @@
     origins: ['','FILL','TOPSOIL','Residual soil','Extremely weathered material',
               'Alluvial soil','Colluvial soil','Aeolian soil','Lacustrine soil',
               'Estuarine soil','Marine soil','Slopewash'],
-    sizes: [['','—'],['f','fine'],['m','medium'],['c','coarse']],
-    angularity: [['','—'],['A','angular'],['SA','subangular'],['SR','subrounded'],['R','rounded']],
+    sizes: [['','â€”'],['f','fine'],['m','medium'],['c','coarse']],
+    angularity: [['','â€”'],['A','angular'],['SA','subangular'],['SR','subrounded'],['R','rounded']],
     colourMods: ['','pale','dark','mottled'],
     colours: ['','black','white','grey','red','brown','orange','yellow','purple','green','blue'],
     // third element is the bare word, so ranges read "low to medium plasticity"
-    plasticity: [['','—',''],['NP','non-plastic','non-plastic'],['LP','low plasticity','low'],
+    plasticity: [['','â€”',''],['NP','non-plastic','non-plastic'],['LP','low plasticity','low'],
                  ['MP','medium plasticity','medium'],['HP','high plasticity','high']],
     minorTerms: ['','trace','with'],
     minorTypes: ['','clay','silt','fines','sand','gravels','cobbles','organics','rootlets'],
     moistureCoarse: ['','Dry','Moist','Wet'],
-    moistureFine: ['','Moist, dry of plastic limit (w<PL)','Moist, near plastic limit (w≈PL)',
-                   'Moist, wet of plastic limit (w>PL)','Wet, near liquid limit (w≈LL)','Wet, wet of liquid limit (w>LL)'],
-    consistency: [['','—'],['VS','Very Soft — exudes between fingers when squeezed'],
-                  ['S','Soft — moulded by light finger pressure'],
-                  ['F','Firm — moulded by strong finger pressure'],
-                  ['St','Stiff — cannot be moulded by fingers'],
-                  ['VSt','Very Stiff — indented by thumb nail'],
-                  ['H','Hard — indented with difficulty by thumb nail'],
-                  ['Fr','Friable — crumbles easily by hand']],
-    density: [['','—'],['VL','Very Loose (ID ≤ 15%)'],['L','Loose (ID 15–35%)'],
-              ['MD','Medium Dense (ID 35–65%)'],['D','Dense (ID 65–85%)'],['VD','Very Dense (ID > 85%)']],
+    moistureFine: ['','Moist, dry of plastic limit (w<PL)','Moist, near plastic limit (wâ‰ˆPL)',
+                   'Moist, wet of plastic limit (w>PL)','Wet, near liquid limit (wâ‰ˆLL)','Wet, wet of liquid limit (w>LL)'],
+    consistency: [['','â€”'],['VS','Very Soft â€” exudes between fingers when squeezed'],
+                  ['S','Soft â€” moulded by light finger pressure'],
+                  ['F','Firm â€” moulded by strong finger pressure'],
+                  ['St','Stiff â€” cannot be moulded by fingers'],
+                  ['VSt','Very Stiff â€” indented by thumb nail'],
+                  ['H','Hard â€” indented with difficulty by thumb nail'],
+                  ['Fr','Friable â€” crumbles easily by hand']],
+    density: [['','â€”'],['VL','Very Loose (ID â‰¤ 15%)'],['L','Loose (ID 15â€“35%)'],
+              ['MD','Medium Dense (ID 35â€“65%)'],['D','Dense (ID 65â€“85%)'],['VD','Very Dense (ID > 85%)']],
     structure: ['','Layer','Lens','Pocket','Intermixed','Interbedded','Interlaminated','Fissured','Parting','Sheared surface','Tube/root hole'],
     cementation: ['','Weakly cemented','Moderately cemented'],
     // AS 1726:2017 Tables 9 & 10 group symbols with their typical names
-    classification: [['',' —'],
-      ['GW','GW — gravel / gravel-sand, little or no fines, well graded'],
-      ['GP','GP — gravel / gravel-sand, little or no fines, uniform'],
-      ['GM','GM — gravel-silt and gravel-sand-silt mixtures'],
-      ['GC','GC — gravel-clay and gravel-sand-clay mixtures'],
-      ['SW','SW — sand / gravel-sand, little or no fines, well graded'],
-      ['SP','SP — sand / gravel-sand, little or no fines, uniform'],
-      ['SM','SM — sand-silt mixtures'],
-      ['SC','SC — sand-clay mixtures'],
-      ['ML','ML — inorganic silt, very fine sand, rock flour, low plasticity'],
-      ['CL','CL — inorganic clay of low plasticity, gravelly / sandy clay'],
-      ['CI','CI — inorganic clay of medium plasticity'],
-      ['MH','MH — inorganic silt, high plasticity'],
-      ['CH','CH — inorganic clay of high plasticity'],
-      ['OL','OL — organic silt'],
-      ['OH','OH — organic clay of medium to high plasticity, organic silt'],
-      ['Pt','Pt — peat, highly organic soil']],
+    classification: [['',' â€”'],
+      ['GW','GW â€” gravel / gravel-sand, little or no fines, well graded'],
+      ['GP','GP â€” gravel / gravel-sand, little or no fines, uniform'],
+      ['GM','GM â€” gravel-silt and gravel-sand-silt mixtures'],
+      ['GC','GC â€” gravel-clay and gravel-sand-clay mixtures'],
+      ['SW','SW â€” sand / gravel-sand, little or no fines, well graded'],
+      ['SP','SP â€” sand / gravel-sand, little or no fines, uniform'],
+      ['SM','SM â€” sand-silt mixtures'],
+      ['SC','SC â€” sand-clay mixtures'],
+      ['ML','ML â€” inorganic silt, very fine sand, rock flour, low plasticity'],
+      ['CL','CL â€” inorganic clay of low plasticity, gravelly / sandy clay'],
+      ['CI','CI â€” inorganic clay of medium plasticity'],
+      ['MH','MH â€” inorganic silt, high plasticity'],
+      ['CH','CH â€” inorganic clay of high plasticity'],
+      ['OL','OL â€” organic silt'],
+      ['OH','OH â€” organic clay of medium to high plasticity, organic silt'],
+      ['Pt','Pt â€” peat, highly organic soil']],
     excavation: ['','Easy','Firm','Hard','Very Hard','Refusal'],
-    weathering: [['','—'],['RS','Residual Soil'],['XW','Extremely Weathered'],['HW','Highly Weathered'],
+    weathering: [['','â€”'],['RS','Residual Soil'],['XW','Extremely Weathered'],['HW','Highly Weathered'],
                  ['MW','Moderately Weathered'],['SW','Slightly Weathered'],['FR','Fresh']],
-    rockStrength: [['','—'],['VL','Very Low (0.6–2 MPa)'],['L','Low (2–6 MPa)'],['M','Medium (6–20 MPa)'],
-                   ['H','High (20–60 MPa)'],['VH','Very High (60–200 MPa)'],['EH','Extremely High (>200 MPa)']],
-    duricrust: [['','not a duricrust'],['DI','DI — massive / hardpan (>90%)'],
-                ['DII','DII — vuggy / patchy (50–90%)'],['DIII','DIII — nodular / fragmental (<50%)']],
+    rockStrength: [['','â€”'],['VL','Very Low (0.6â€“2 MPa)'],['L','Low (2â€“6 MPa)'],['M','Medium (6â€“20 MPa)'],
+                   ['H','High (20â€“60 MPa)'],['VH','Very High (60â€“200 MPa)'],['EH','Extremely High (>200 MPa)']],
+    duricrust: [['','not a duricrust'],['DI','DI â€” massive / hardpan (>90%)'],
+                ['DII','DII â€” vuggy / patchy (50â€“90%)'],['DIII','DIII â€” nodular / fragmental (<50%)']],
     duricrustNames: ['','FERRICRETE (laterite)','SILCRETE','CALCRETE','GYPCRETE'],
     rockNames: ['','SANDSTONE','SILTSTONE','MUDSTONE','CLAYSTONE','SHALE','CONGLOMERATE','BRECCIA','LIMESTONE',
                 'GRANITE','DOLERITE','BASALT','GNEISS','SCHIST','PHYLLITE','SLATE','QUARTZITE'],
-    sampleTypes: [['','—'],['BS','BS — bulk disturbed'],['DS','DS — disturbed (small)'],
-                  ['U50','U50 — 50 mm tube'],['U75','U75 — 75 mm tube'],['U100','U100 — 100 mm tube'],
-                  ['WS','WS — water sample'],['ES','ES — environmental sample']],
-    sptCodes: [['','normal — report N'],['rw','rw — rod weight only (N<1)'],['hw','hw — hammer+rod weight only (N<1)'],
-               ['hb','hb — hammer bouncing, discontinued'],['disc','discontinued — 30 blows < 100 mm']]
+    sampleTypes: [['','â€”'],['BS','BS â€” bulk disturbed'],['DS','DS â€” disturbed (small)'],
+                  ['U50','U50 â€” 50 mm tube'],['U75','U75 â€” 75 mm tube'],['U100','U100 â€” 100 mm tube'],
+                  ['WS','WS â€” water sample'],['ES','ES â€” environmental sample']],
+    sptCodes: [['','normal â€” report N'],['rw','rw â€” rod weight only (N<1)'],['hw','hw â€” hammer+rod weight only (N<1)'],
+               ['hb','hb â€” hammer bouncing, discontinued'],['disc','discontinued â€” 30 blows < 100 mm']]
   };
 
   function optList(arr, current){
     return arr.map(function(o){
       var val, lbl;
       if(Object.prototype.toString.call(o)==='[object Array]'){ val=o[0]; lbl=o[1]; }
-      else { val=o; lbl=(o===''?'—':o); }
+      else { val=o; lbl=(o===''?'â€”':o); }
       return '<option value="'+esc(val)+'"'+(current===val?' selected':'')+'>'+esc(lbl)+'</option>';
     }).join('');
   }
@@ -880,7 +880,7 @@
       if(m.term && m.type) out += '; ' + m.term + ' ' + m.type + (m.pct ? ' ('+m.pct+'%)' : '');
     });
 
-    // moisture and consistency are deliberately NOT repeated here — the log
+    // moisture and consistency are deliberately NOT repeated here â€” the log
     // gives each its own column, and the reference logs don't duplicate them.
     if(d.structure) out += '; ' + d.structure.toLowerCase();
     if(d.cementation) out += '; ' + d.cementation.toLowerCase();
@@ -931,7 +931,7 @@
     if(wa && wb && wa!==wb) return wa+' to '+wb;
     return wa||wb||'';
   }
-  // Dual symbols (AS 1726 Table 9 note 2 — e.g. fines 5-12% gives GP-GM)
+  // Dual symbols (AS 1726 Table 9 note 2 â€” e.g. fines 5-12% gives GP-GM)
   function classSymbol(d){
     if(!d) return '';
     if(d.classification && d.classificationTo && d.classification!==d.classificationTo)
@@ -940,7 +940,7 @@
   }
   /* Suggests a group symbol only where AS 1726 makes it determinate from what
      has been described. Well/poorly graded (W vs P) needs a PSD, so those are
-     never guessed — the field is left for the logger to set. */
+     never guessed â€” the field is left for the logger to set. */
   function suggestClassification(d){
     if(!d || !d.name) return '';
     var n=d.name.toUpperCase(), sec=(d.secondary||'').toUpperCase();
@@ -994,7 +994,7 @@
     return w ? w+' plasticity' : '';
   }
   function lookupWord(list, code){
-    for(var i=0;i<list.length;i++){ if(list[i][0]===code) return String(list[i][1]).split(' —')[0].split(' (')[0]; }
+    for(var i=0;i<list.length;i++){ if(list[i][0]===code) return String(list[i][1]).split(' â€”')[0].split(' (')[0]; }
     return code;
   }
   function consistencyWord(c){
@@ -1010,7 +1010,7 @@
     if(!spt) return '';
     if(spt.code==='rw') return 'rw, N < 1';
     if(spt.code==='hw') return 'hw, N < 1';
-    if(spt.code==='hb') return 'hb — hammer bouncing, test discontinued, N not reported';
+    if(spt.code==='hb') return 'hb â€” hammer bouncing, test discontinued, N not reported';
     if(spt.code==='disc') return 'Test discontinued (30 blows < 100 mm), N not reported';
     var a = parseInt(spt.i1,10), b = parseInt(spt.i2,10), c = parseInt(spt.i3,10);
     if(!isNaN(b) && !isNaN(c)) return 'N = ' + (b + c);
@@ -1405,14 +1405,14 @@
     });
     host.innerHTML=ids.map(function(id){
       var p=PROJECTS[id];
-      var sub=[p.project.jobNumber,p.project.client].filter(Boolean).join(' · ')||'no job number yet';
-      var counts=p.boreholes.length+' BH · '+p.dcp.length+' DCP · '+p.photos.length+' photos';
+      var sub=[p.project.jobNumber,p.project.client].filter(Boolean).join(' Â· ')||'no job number yet';
+      var counts=p.boreholes.length+' BH Â· '+p.dcp.length+' DCP Â· '+p.photos.length+' photos';
       var isActive=(id===ACTIVE);
       return '<div class="card" style="margin-bottom:10px;'+(isActive?'border-color:var(--accent);':'')+'">'+
         '<div style="display:flex;align-items:center;gap:10px;">'+
           '<div style="min-width:0;flex:1;">'+
             '<div style="font-weight:600;">'+esc(projectLabel(p))+
-              (isActive?' <span style="color:var(--accent);font-size:.7rem;">● open</span>':'')+'</div>'+
+              (isActive?' <span style="color:var(--accent);font-size:.7rem;">â— open</span>':'')+'</div>'+
             '<div class="helptext">'+esc(sub)+'</div>'+
             '<div class="helptext mono">'+esc(counts)+'</div>'+
           '</div>'+
@@ -1494,7 +1494,7 @@
     var bits=[];
     if(STATE.project.jobNumber) bits.push(STATE.project.jobNumber);
     if(STATE.project.client) bits.push(STATE.project.client);
-    document.getElementById('hdrJob').textContent = bits.length ? bits.join(' · ') : 'Set up a job to begin';
+    document.getElementById('hdrJob').textContent = bits.length ? bits.join(' Â· ') : 'Set up a job to begin';
   }
 
   /* ============================================================ setup */
@@ -1589,15 +1589,15 @@
   function gpsNoteFor(b){
     if(!b.gps)
       return 'Fills Easting and Northing as GDA2020 / MGA Zone 50 (EPSG:7850) - the same grid as the site plans. '+
-             'A phone fix is good for a plan, not a substitute for a survey pickup. RL is left alone: a phone’s '+
+             'A phone fix is good for a plan, not a substitute for a survey pickup. RL is left alone: a phoneâ€™s '+
              'elevation is far too rough to log.';
     var g=b.gps;
     return 'MGA Zone '+g.zone+', GDA2020 (EPSG:'+mgaEpsg(g.zone)+')'+
-           (g.accuracy!=null ? ' · fix to ±'+g.accuracy+' m' : '')+
-           (g.readings ? ' · averaged from '+g.readings+' readings' : '')+
+           (g.accuracy!=null ? ' Â· fix to Â±'+g.accuracy+' m' : '')+
+           (g.readings ? ' Â· averaged from '+g.readings+' readings' : '')+
            (g.spread!=null ? ' spread over '+g.spread+' m' : '')+
-           (g.at ? ' · taken '+fmtDate(String(g.at).slice(0,10)) : '')+
-           ' · from '+g.lat.toFixed(6)+', '+g.lon.toFixed(6)+
+           (g.at ? ' Â· taken '+fmtDate(String(g.at).slice(0,10)) : '')+
+           ' Â· from '+g.lat.toFixed(6)+', '+g.lon.toFixed(6)+
            '. Typing over the boxes above is fine - this line just records where the numbers came from.';
   }
   /* ----------------------------------------------------------- taking a fix
@@ -1673,17 +1673,17 @@
   function paintFix(){
     var accEl=document.getElementById('fixAcc'); if(!accEl) return;
     var f=bestFix(FIX.samples), secs=Math.round((Date.now()-FIX.t0)/1000);
-    if(!f){ document.getElementById('fixSub').textContent='waiting for the first reading… '+secs+'s'; return; }
-    accEl.textContent='±'+f.acc+' m';
+    if(!f){ document.getElementById('fixSub').textContent='waiting for the first readingâ€¦ '+secs+'s'; return; }
+    accEl.textContent='Â±'+f.acc+' m';
     accEl.className='fixbig '+(f.acc<=FIX_GOOD?'good':f.acc<=15?'ok':'poor');
     document.getElementById('fixSub').textContent=
-      f.kept+' of '+f.seen+' readings kept · they spread '+f.spread+' m · '+secs+'s'+
-      (f.acc>50 ? ' · this looks like a Wi-Fi fix, not satellites - step into the open' : '');
+      f.kept+' of '+f.seen+' readings kept Â· they spread '+f.spread+' m Â· '+secs+'s'+
+      (f.acc>50 ? ' Â· this looks like a Wi-Fi fix, not satellites - step into the open' : '');
     document.getElementById('fixBarI').style.width=
       Math.max(4, Math.min(100, Math.round(100*FIX_GOOD/Math.max(FIX_GOOD,f.acc))))+'%';
     var z=mgaZone(f.lon), p=toMga(f.lat,f.lon,z);
     document.getElementById('fixCoords').textContent=
-      'MGA Zone '+z+'  ·  GDA2020 (EPSG:'+mgaEpsg(z)+')\nE  '+p.e.toFixed(1)+'\nN  '+p.n.toFixed(1);
+      'MGA Zone '+z+'  Â·  GDA2020 (EPSG:'+mgaEpsg(z)+')\nE  '+p.e.toFixed(1)+'\nN  '+p.n.toFixed(1);
   }
   function finishFix(){
     stopFix();
@@ -1697,7 +1697,7 @@
     if(b && b.gps){
       document.getElementById('fixCoords').textContent +=
         '\n\nAlready stored   E '+b.coordE+'   N '+b.coordN+
-        '  (±'+(b.gps.accuracy==null?'?':b.gps.accuracy)+' m)'+
+        '  (Â±'+(b.gps.accuracy==null?'?':b.gps.accuracy)+' m)'+
         '\nThe new fix is '+metresApart(b.gps.lat,b.gps.lon,f.lat,f.lon).toFixed(1)+' m from it.';
     }
     renderFixBtns('done');
@@ -1715,7 +1715,7 @@
     closeFix();
     if(cb) cb();
     renderBoreholeList();
-    toast('Fix saved for '+id+' · ±'+acc+' m');
+    toast('Fix saved for '+id+' Â· Â±'+acc+' m');
   }
   function renderFixBtns(state){
     var row=document.getElementById('fixBtns'); if(!row) return;
@@ -1749,10 +1749,10 @@
     FIX.b=b; FIX.onDone=onDone; FIX.samples=[]; FIX.t0=Date.now();
     var el=fixSheet(); el.hidden=false;
     document.getElementById('fixTitle').textContent=(b.gps?'Re-check ':'Fix for ')+b.id;
-    document.getElementById('fixAcc').textContent='—';
+    document.getElementById('fixAcc').textContent='â€”';
     document.getElementById('fixAcc').className='fixbig';
     document.getElementById('fixCoords').textContent='';
-    document.getElementById('fixSub').textContent='waiting for the first reading…';
+    document.getElementById('fixSub').textContent='waiting for the first readingâ€¦';
     document.getElementById('fixBarI').style.width='4%';
     renderFixBtns('running');
     FIX.tick=setInterval(paintFix, 250);
@@ -1787,15 +1787,15 @@
       // The fix is shown on the row itself, so walking the site you can see
       // at a glance which holes still need one and which were only tagged
       // from a poor reading.
-      var fix = b.gps ? ' · ◎ ±'+(b.gps.accuracy==null?'?':b.gps.accuracy)+' m' : '';
+      var fix = b.gps ? ' Â· â—Ž Â±'+(b.gps.accuracy==null?'?':b.gps.accuracy)+' m' : '';
       return '<div class="list-row"><button class="list-item" data-open-bh="'+esc(b.id)+'">'+
         '<span class="id">'+esc(b.id)+'</span>'+
-        '<span class="sub">'+esc(depth)+' · '+n+' interval'+(n===1?'':'s')+esc(fix)+'</span>'+
+        '<span class="sub">'+esc(depth)+' Â· '+n+' interval'+(n===1?'':'s')+esc(fix)+'</span>'+
         (bhFlagged(b)?'<span class="flagdot" title="Flagged"></span>':'')+
         '<span class="chev">&rsaquo;</span></button>'+
         '<div class="gpscol">'+
           '<button class="btn small ghost'+(b.gps?' has':'')+'" data-gps-bh="'+esc(b.id)+'" '+
-            'title="'+(b.gps?'Re-check this fix':'Take a GPS fix at this hole')+'">◎</button>'+
+            'title="'+(b.gps?'Re-check this fix':'Take a GPS fix at this hole')+'">â—Ž</button>'+
         '</div>'+
         '<div class="movecol">'+
           '<button class="btn small ghost" data-move-bh="'+i+'" data-dir="-1" title="Move up">&#9650;</button>'+
@@ -1945,7 +1945,7 @@
        '<label class="field"><span>Northing</span><input class="mono" inputmode="decimal" data-bh="coordN" value="'+esc(b.coordN)+'"></label>'+
        '<label class="field"><span>RL (m)</span><input class="mono" inputmode="decimal" data-bh="rl" value="'+esc(b.rl)+'"></label></div>';
     h+='<div class="btn-row" style="margin:-6px 0 6px;">'+
-       '<button class="btn small" id="gpsBtn">◎ '+(b.gps?'Re-check fix':'Use phone GPS')+'</button>'+
+       '<button class="btn small" id="gpsBtn">â—Ž '+(b.gps?'Re-check fix':'Use phone GPS')+'</button>'+
        (b.gps?'<button class="btn small ghost" id="gpsClear">Clear fix</button>':'')+
        '</div>';
     h+='<p class="helptext" style="margin:0 0 12px;">'+esc(gpsNoteFor(b))+'</p>';
@@ -1955,7 +1955,7 @@
     h+='<div class="row">'+
        '<label class="field"><span>Checked by</span><input data-bh="checkedBy" value="'+esc(b.checkedBy||'')+'" placeholder="initials"></label>'+
        '<label class="field"><span>Check date</span><input data-bh="checkDate" value="'+esc(b.checkDate||'')+'" placeholder="dd/mm/yyyy"></label></div>';
-    h+='<label class="field"><span>Comments</span><input data-bh="comments" value="'+esc(b.comments)+'" placeholder="access notes, vehicle onsite…"></label>';
+    h+='<label class="field"><span>Comments</span><input data-bh="comments" value="'+esc(b.comments)+'" placeholder="access notes, vehicle onsiteâ€¦"></label>';
 
     h+='<hr class="sep"><h2 style="margin:10px 0;">Strata intervals</h2>';
     h+='<div id="intervalHost"></div>';
@@ -1976,16 +1976,16 @@
     h+='<label class="field"><span>Log sheet depth (m) - leave blank to fit the hole automatically</span>'+
        '<input class="mono" inputmode="decimal" data-bh="sheetDepth" value="'+esc(b.sheetDepth||'')+'" placeholder="auto: '+sheetDepthFor(b)+' m"></label>';
     if(b.terminationReason==='Other'){
-      h+='<label class="field"><span>Other — describe</span><input data-bh="terminationOther" value="'+esc(b.terminationOther)+'"></label>';
+      h+='<label class="field"><span>Other â€” describe</span><input data-bh="terminationOther" value="'+esc(b.terminationOther)+'"></label>';
     }
     h+='<div class="toggle-line"><input type="checkbox" id="gwChk" '+(b.gwEncountered?'checked':'')+'>'+
        '<span>Groundwater encountered</span></div>';
     h+= b.gwEncountered
       ? '<label class="field"><span>Groundwater depth (m)</span><input class="mono" inputmode="decimal" data-bh="gwDepth" value="'+esc(b.gwDepth)+'"></label>'
-      : '<p class="helptext">Logged as GNE — groundwater not encountered.</p>';
+      : '<p class="helptext">Logged as GNE â€” groundwater not encountered.</p>';
 
     h+='<div class="flagline" style="margin-top:14px;"><input type="checkbox" id="bhFlag" '+(b.flag?'checked':'')+'>'+
-       '<label for="bhFlag">🚩 Flag this borehole for office review</label></div>';
+       '<label for="bhFlag">ðŸš© Flag this borehole for office review</label></div>';
     if(b.flag) h+='<label class="field" style="margin-top:6px;"><span>Note for reviewer</span><textarea data-bh="flagNote">'+esc(b.flagNote)+'</textarea></label>';
 
     host.innerHTML=h;
@@ -2063,7 +2063,7 @@
     var shown = iv.descManual ? iv.description : auto;
     var h='<div class="interval'+(iv.flag?' flagged':'')+'" data-iv="'+iv.id+'">';
     h+='<div class="interval-top"><span class="tag">Interval '+(idx+1)+
-       (iv.from!==''||iv.to!==''?' · '+esc(iv.from||'?')+'–'+esc(iv.to||'?')+' m':'')+'</span>'+
+       (iv.from!==''||iv.to!==''?' Â· '+esc(iv.from||'?')+'â€“'+esc(iv.to||'?')+' m':'')+'</span>'+
        '<button class="btn small ghost" data-dup-iv="'+iv.id+'" title="Same material, next layer down">Duplicate</button>'+
        '<button class="btn small ghost" data-remove-iv="'+iv.id+'">Remove</button></div>';
 
@@ -2075,7 +2075,7 @@
        '<span>Rock / duricrust interval</span></div>';
 
     if(!iv.isRock){
-      h+='<div class="subblock"><h3>Soil description — AS 1726</h3>';
+      h+='<div class="subblock"><h3>Soil description â€” AS 1726</h3>';
       h+='<div class="row">'+
          '<label class="field"><span>Origin</span><select data-d="origin">'+optList(AS.origins,d.origin)+'</select></label>'+
          '<label class="field"><span>Secondary</span><select data-d="secondary">'+optList(AS.secondary,d.secondary)+'</select></label>'+
@@ -2115,13 +2115,13 @@
           h+='<p class="helptext" style="margin:-4px 0 8px;">'+esc(secNoun)+' is a coarse fraction, so it takes grain size and angularity rather than plasticity.</p>';
         }
       }
-      h+='<p class="helptext" style="margin:-4px 0 8px;">Coarse soils: fines ≤5% “trace”, &gt;5–12% “with”, &gt;12% prefix silty/clayey. Coarse accessory: ≤15% “trace”, &gt;15–30% “with”, &gt;30% prefix sandy/gravelly.</p>';
+      h+='<p class="helptext" style="margin:-4px 0 8px;">Coarse soils: fines â‰¤5% â€œtraceâ€, &gt;5â€“12% â€œwithâ€, &gt;12% prefix silty/clayey. Coarse accessory: â‰¤15% â€œtraceâ€, &gt;15â€“30% â€œwithâ€, &gt;30% prefix sandy/gravelly.</p>';
       h+='<div id="minors_'+iv.id+'">'+ (d.minors||[]).map(function(m,mi){
             return '<div class="row" data-minor="'+mi+'">'+
               '<label class="field"><span>Minor</span><select data-m="term">'+optList(AS.minorTerms,m.term)+'</select></label>'+
               '<label class="field"><span>Component</span><select data-m="type">'+optList(AS.minorTypes,m.type)+'</select></label>'+
               '<label class="field"><span>%</span><input class="mono" data-m="pct" value="'+esc(m.pct||'')+'"></label>'+
-              '<button class="btn small ghost" data-remove-minor="'+mi+'" style="margin-bottom:12px;">✕</button></div>';
+              '<button class="btn small ghost" data-remove-minor="'+mi+'" style="margin-bottom:12px;">âœ•</button></div>';
           }).join('') +'</div>';
       h+='<button class="btn small" data-add-minor="1">+ Minor component</button>';
       h+='<div class="row" style="margin-top:10px;">'+
@@ -2143,7 +2143,7 @@
 
       h+='<p class="helptext" style="margin:-2px 0 8px;">Consistency here is your field assessment. The log\'s final Consistency/Density column is set from the DCP workbook\'s interpreted result in the office.</p>';
     } else {
-      h+='<div class="subblock"><h3>Rock / duricrust — AS 1726</h3>';
+      h+='<div class="subblock"><h3>Rock / duricrust â€” AS 1726</h3>';
       h+='<div class="row">'+
          '<label class="field"><span>Duricrust</span><select data-r="duricrustName">'+optList(AS.duricrustNames,iv.rock.duricrustName)+'</select></label>'+
          '<label class="field"><span>Grade</span><select data-r="duricrustGrade">'+optList(AS.duricrust,iv.rock.duricrustGrade)+'</select></label></div>';
@@ -2173,15 +2173,15 @@
       h+='<div class="toggle-line"><input type="checkbox" data-f="fineMoisture" '+(iv.fineMoisture?'checked':'')+'>'+
          '<span>Use fine-grained moisture terms (relative to PL/LL)</span></div>';
 
-    h+='<div class="preview"><span class="lbl">Description'+(iv.descManual?' — edited by hand':' — auto from selections')+'</span>'+
+    h+='<div class="preview"><span class="lbl">Description'+(iv.descManual?' â€” edited by hand':' â€” auto from selections')+'</span>'+
        esc(shown || 'Make selections above, or write it yourself below.')+'</div>';
-    h+='<label class="field"><span>Description (edit freely — yours wins)</span><textarea data-f="description" placeholder="Type here to override the assembled text">'+esc(iv.descManual?iv.description:'')+'</textarea></label>';
-    if(iv.descManual) h+='<button class="btn small ghost" data-reset-desc="1" style="margin-bottom:10px;">↺ Back to auto-assembled</button>';
+    h+='<label class="field"><span>Description (edit freely â€” yours wins)</span><textarea data-f="description" placeholder="Type here to override the assembled text">'+esc(iv.descManual?iv.description:'')+'</textarea></label>';
+    if(iv.descManual) h+='<button class="btn small ghost" data-reset-desc="1" style="margin-bottom:10px;">â†º Back to auto-assembled</button>';
 
     h+='<div class="row">'+
                 '<label class="field"><span>Excavation resistance</span><select data-f="excavation">'+optList(AS.excavation,iv.excavation)+'</select></label>'+
          '<label class="field"><span>to</span><select data-f="excavationTo">'+optList(AS.excavation,iv.excavationTo)+'</select></label>'+
-       '<label class="field"><span>Groundwater</span><input data-f="groundwater" value="'+esc(iv.groundwater)+'" placeholder="GNE / seepage at…"></label></div>';
+       '<label class="field"><span>Groundwater</span><input data-f="groundwater" value="'+esc(iv.groundwater)+'" placeholder="GNE / seepage atâ€¦"></label></div>';
 
     h+='<div class="subblock"><h3>Sampling &amp; in situ testing</h3>';
     h+= (iv.samples||[]).map(function(s,si){
@@ -2190,7 +2190,7 @@
         '<label class="field"><span>From</span><input class="mono" inputmode="decimal" data-s="from" value="'+esc(s.from||'')+'"></label>'+
         '<label class="field"><span>To</span><input class="mono" inputmode="decimal" data-s="to" value="'+esc(s.to||'')+'"></label>'+
         '<label class="field"><span>Detail</span><input data-s="detail" value="'+esc(s.detail||'')+'" placeholder="2 kg"></label>'+
-        '<button class="btn small ghost" data-remove-sample="'+si+'" style="margin-bottom:12px;">✕</button></div>';
+        '<button class="btn small ghost" data-remove-sample="'+si+'" style="margin-bottom:12px;">âœ•</button></div>';
     }).join('');
     h+='<div class="btn-row"><button class="btn small" data-add-sample="1">+ Sample</button>'+
        (iv.spt?'':'<button class="btn small" data-add-spt="1">+ SPT</button>')+'</div>';
@@ -2210,7 +2210,7 @@
 
     h+='<label class="field"><span>Field records / comments</span><input data-f="comments" value="'+esc(iv.comments)+'"></label>';
     h+='<div class="flagline"><input type="checkbox" data-iv-flag="'+iv.id+'" '+(iv.flag?'checked':'')+'>'+
-       '<label>🚩 Flag — illegible / unsure / conflicting</label></div>';
+       '<label>ðŸš© Flag â€” illegible / unsure / conflicting</label></div>';
     if(iv.flag) h+='<label class="field" style="margin-top:6px;"><span>Note</span><input data-f="flagNote" value="'+esc(iv.flagNote)+'"></label>';
     h+='</div>';
     return h;
@@ -2242,7 +2242,7 @@
           if(v.trim()===''){ iv.descManual=false; iv.description=buildDescription(iv); commit(iv,true); return; }
           iv.descManual=true; iv.description=v;
           var box=el.closest('[data-iv]').querySelector('.preview');
-          if(box) box.innerHTML='<span class="lbl">Description — edited by hand</span>'+esc(v);
+          if(box) box.innerHTML='<span class="lbl">Description â€” edited by hand</span>'+esc(v);
           save(); return;
         }
         iv[f]=el.value;
@@ -2258,7 +2258,7 @@
         var iv=ivOf(el); iv.d[el.dataset.d]=el.value;
         if(!iv.descManual) iv.description=buildDescription(iv);
         var box=el.closest('[data-iv]').querySelector('.preview');
-        if(box && !iv.descManual) box.innerHTML='<span class="lbl">Description — auto from selections</span>'+esc(iv.description);
+        if(box && !iv.descManual) box.innerHTML='<span class="lbl">Description â€” auto from selections</span>'+esc(iv.description);
         save();
       });
     });
@@ -2357,7 +2357,7 @@
       var n=d.readings.filter(function(r){ return r.blows!=='' && r.blows!=null; }).length;
       return '<div class="list-row"><button class="list-item" data-open-dcp="'+esc(d.id)+'">'+
         '<span class="id">'+esc(d.id)+'</span>'+
-        '<span class="sub">'+esc(d.soilType||'—')+' · '+n+' reading'+(n===1?'':'s')+(d.boreholeId?' · '+esc(d.boreholeId):'')+'</span>'+
+        '<span class="sub">'+esc(d.soilType||'â€”')+' Â· '+n+' reading'+(n===1?'':'s')+(d.boreholeId?' Â· '+esc(d.boreholeId):'')+'</span>'+
         (d.flag?'<span class="flagdot"></span>':'')+'<span class="chev">&rsaquo;</span></button>'+
         '<div class="movecol">'+
           '<button class="btn small ghost" data-move-dcp="'+i+'" data-dir="-1" title="Move up">&#9650;</button>'+
@@ -2412,38 +2412,38 @@
        '<label class="field"><span>Reviewed by</span><input class="mono" data-dcp="reviewed" value="'+esc(d.reviewed)+'" placeholder="FG"></label>'+
        '<label class="field"><span>Review date</span><input data-dcp="reviewDate" value="'+esc(d.reviewDate||'')+'" placeholder="dd/mm/yyyy"></label></div>';
     h+='<hr class="sep"><h2 style="margin:10px 0;">Blow counts (per 100 mm)</h2>';
-    h+='<p class="helptext" style="margin-bottom:8px;">Every row is a 100 mm increment and is labelled by the depth it reaches, so the first reading is the top 100 mm. Use <span class="mono">8 HB</span> for hammer-bounce refusal or <span class="mono">12+ R</span> for refusal instead of a number. Soil type follows the test default unless you override a row — if sand turns to clay partway and the split depth isn\'t certain, override the nearest row and flag the test.</p>';
+    h+='<p class="helptext" style="margin-bottom:8px;">Every row is a 100 mm increment and is labelled by the depth it reaches, so the first reading is the top 100 mm. Use <span class="mono">8 HB</span> for hammer-bounce refusal or <span class="mono">12+ R</span> for refusal instead of a number. Soil type follows the test default unless you override a row â€” if sand turns to clay partway and the split depth isn\'t certain, override the nearest row and flag the test.</p>';
     h+='<div class="quickbox">'+
        '<div class="quickhead"><span class="eyebrow">Rapid entry</span>'+
          '<span class="nextdepth mono" id="nextDepth"></span></div>'+
        '<div class="quickrow">'+
          '<input id="quickBlows" class="mono quickin" inputmode="numeric" autocomplete="off" placeholder="blows">'+
-         '<button class="btn primary" id="quickAdd">Add ↵</button>'+
-         '<button class="btn" id="quickUndo" title="Remove last reading">⌫</button>'+
+         '<button class="btn primary" id="quickAdd">Add â†µ</button>'+
+         '<button class="btn" id="quickUndo" title="Remove last reading">âŒ«</button>'+
        '</div>'+
        '<div class="btn-row" style="margin-top:6px;">'+
          '<button class="btn small" data-quick="HB">Refusal (HB)</button>'+
          '<button class="btn small" data-quick="R">Refusal (R)</button>'+
        '</div>'+
-       '<p class="helptext" style="margin-top:6px;">Type a number and press Enter — the field stays focused so you can keep going without looking up.</p>'+
+       '<p class="helptext" style="margin-top:6px;">Type a number and press Enter â€” the field stays focused so you can keep going without looking up.</p>'+
        '</div>';
     h+='<table class="dcp-table"><thead><tr><th style="width:3.4em;">Depth</th><th>Blows</th><th style="width:5.4em;">Soil</th><th></th></tr></thead><tbody id="dcpRows"></tbody></table>';
     h+='<button class="btn small" id="addReading" style="margin-top:8px;">+ Add blank row</button>';
     h+='<hr class="sep"><h2 style="margin:10px 0;">Termination</h2>';
     h+='<div class="row">'+
        '<label class="field"><span>How the test ended</span><select data-dcp="refusalType">'+
-         optList(['','Target depth reached','Refusal — hammer bounce (HB)','Refusal (R)',
+         optList(['','Target depth reached','Refusal â€” hammer bounce (HB)','Refusal (R)',
                   'Refusal on rock','Refusal on duricrust / laterite','Refusal on cemented soil','Other'],
                  d.refusalType||'')+'</select></label></div>';
     h+='<label class="field"><span>Refusal reason / material (prints on the borehole log)</span>'+
        '<input data-dcp="refusalNote" value="'+esc(d.refusalNote)+'" placeholder="e.g. possible Laterite"></label>';
-    h+='<p class="helptext" style="margin-top:-6px;">This is written into the borehole log\'s Field Records column at the depth the test ended — as “DCP refusal on possible Laterite” in the reference logs.</p>';
+    h+='<p class="helptext" style="margin-top:-6px;">This is written into the borehole log\'s Field Records column at the depth the test ended â€” as â€œDCP refusal on possible Lateriteâ€ in the reference logs.</p>';
     h+='<hr class="sep"><h2 style="margin:10px 0;">Bulk paste</h2>';
-    h+='<p class="helptext" style="margin-bottom:6px;">Paste blow counts (one per line, or separated by spaces/commas) — appended using the default soil type.</p>';
+    h+='<p class="helptext" style="margin-bottom:6px;">Paste blow counts (one per line, or separated by spaces/commas) â€” appended using the default soil type.</p>';
     h+='<textarea id="bulkPaste" placeholder="8&#10;17&#10;24&#10;35"></textarea>';
     h+='<button class="btn small" id="bulkAdd" style="margin-top:6px;">Append pasted rows</button>';
     h+='<div class="flagline" style="margin-top:14px;"><input type="checkbox" id="dcpFlag" '+(d.flag?'checked':'')+'>'+
-       '<label for="dcpFlag">🚩 Flag this test for office review</label></div>';
+       '<label for="dcpFlag">ðŸš© Flag this test for office review</label></div>';
     if(d.flag) h+='<label class="field" style="margin-top:6px;"><span>Note for reviewer</span><textarea data-dcp="flagNote">'+esc(d.flagNote)+'</textarea></label>';
     host.innerHTML=h;
 
@@ -2563,7 +2563,7 @@
       return '<tr><td class="dcp-depth">'+label+'</td>'+
         '<td><input class="mono" data-ri="'+idx+'" data-rf="blows" value="'+esc(r.blows)+'"></td>'+
         '<td><select data-ri="'+idx+'" data-rf="soil">'+optList(soilOpts,r.soil)+'</select></td>'+
-        '<td><button class="btn small ghost" data-remove-reading="'+idx+'">✕</button></td></tr>';
+        '<td><button class="btn small ghost" data-remove-reading="'+idx+'">âœ•</button></td></tr>';
     }).join('');
     body.querySelectorAll('[data-rf="blows"]').forEach(function(el){
       el.addEventListener('input',function(){
@@ -2623,7 +2623,7 @@
     b.className='btn primary'; b.type='button';
     b.textContent='Build '+label+' photos deck';
     b.addEventListener('click', function(){
-      b.disabled=true; b.textContent='Building…';
+      b.disabled=true; b.textContent='Buildingâ€¦';
       buildDeckBlob(currentDeck).then(showDeckReady).catch(function(err){
         toast(err && err.message ? err.message : 'Could not build the deck');
         b.disabled=false; b.textContent='Build '+label+' photos deck';
@@ -2640,7 +2640,7 @@
     var a=document.createElement('a');
     a.className='btn primary'; a.href=deckBlobUrl; a.download=r.name;
     a.target='_blank'; a.rel='noopener';
-    a.textContent='⤓ Save '+r.name;
+    a.textContent='â¤“ Save '+r.name;
     row.appendChild(a);
     var file=null, canShareIt=false;
     try{ file=new File([r.blob], r.name, {type:PPTX_MIME}); }catch(e){}
@@ -2656,7 +2656,7 @@
     again.addEventListener('click', renderDeckSave);
     row.appendChild(again);
     note.textContent = (r.missing
-      ? ('Ready — '+r.missing+' photo(s) had no image and print as blank boxes. ')
+      ? ('Ready â€” '+r.missing+' photo(s) had no image and print as blank boxes. ')
       : 'Ready. ')
       + (canShareIt ? 'Tap Save, or Share to put it straight into Files.' : 'Tap Save.');
   }
@@ -2696,7 +2696,7 @@
           '<input data-p="caption" data-pid="'+p.id+'" value="'+esc(p.caption)+'" placeholder="what is in frame"></label>'+
         '<label class="field"><span>'+(currentDeck==='site'?'Direction / subject':'Borehole &amp; depth')+'</span>'+extra+'</label>'+
         '<div class="flagline"><input type="checkbox" data-pflag="'+p.id+'" '+(p.flag?'checked':'')+'>'+
-          '<label>🚩 Flag — unclear / wrong frame / check before issue</label></div>'+
+          '<label>ðŸš© Flag â€” unclear / wrong frame / check before issue</label></div>'+
         (p.flag
           ? '<label class="field" style="margin-top:6px;"><span>Note for reviewer</span>'+
             '<input data-p="flagNote" data-pid="'+p.id+'" value="'+esc(p.flagNote)+'"></label>'
@@ -2776,35 +2776,35 @@
     if(refRendered) return;
     var host=document.getElementById('refBody');
     var h='';
-    h+=refTable('Consistency — cohesive soils (Table 11)',['Term','su (kPa)','SPT N'],[
-      ['Very Soft (VS) — exudes between fingers','≤ 12','0–2'],
-      ['Soft (S) — moulded by light finger pressure','>12–25','2–4'],
-      ['Firm (F) — moulded by strong finger pressure','>25–50','4–8'],
-      ['Stiff (St) — cannot be moulded by fingers','>50–100','8–15'],
-      ['Very Stiff (VSt) — indented by thumb nail','>100–200','15–30'],
-      ['Hard (H) — indented with difficulty by thumb nail','> 200','> 30'],
-      ['Friable (Fr) — crumbles easily by hand','—','—']]);
-    h+=refTable('Density index — non-cohesive soils (Table 12)',['Term','ID %','SPT N'],[
-      ['Very Loose (VL)','≤ 15','0–4'],['Loose (L)','>15–35','4–10'],
-      ['Medium Dense (MD)','>35–65','10–30'],['Dense (D)','>65–85','30–50'],
+    h+=refTable('Consistency â€” cohesive soils (Table 11)',['Term','su (kPa)','SPT N'],[
+      ['Very Soft (VS) â€” exudes between fingers','â‰¤ 12','0â€“2'],
+      ['Soft (S) â€” moulded by light finger pressure','>12â€“25','2â€“4'],
+      ['Firm (F) â€” moulded by strong finger pressure','>25â€“50','4â€“8'],
+      ['Stiff (St) â€” cannot be moulded by fingers','>50â€“100','8â€“15'],
+      ['Very Stiff (VSt) â€” indented by thumb nail','>100â€“200','15â€“30'],
+      ['Hard (H) â€” indented with difficulty by thumb nail','> 200','> 30'],
+      ['Friable (Fr) â€” crumbles easily by hand','â€”','â€”']]);
+    h+=refTable('Density index â€” non-cohesive soils (Table 12)',['Term','ID %','SPT N'],[
+      ['Very Loose (VL)','â‰¤ 15','0â€“4'],['Loose (L)','>15â€“35','4â€“10'],
+      ['Medium Dense (MD)','>35â€“65','10â€“30'],['Dense (D)','>65â€“85','30â€“50'],
       ['Very Dense (VD)','> 85','> 50']]);
     h+=refTable('Particle size (Table 1)',['Fraction','Size (mm)'],[
-      ['Boulders (Bo)','> 200'],['Cobbles (Co)','63–200'],
-      ['Coarse gravel (cGr)','19–63'],['Medium gravel (mGr)','6.7–19'],['Fine gravel (fGr)','2.36–6.7'],
-      ['Coarse sand (cSa)','0.6–2.36'],['Medium sand (mSa)','0.21–0.6'],['Fine sand (fSa)','0.075–0.21'],
-      ['Silt (Si)','0.002–0.075'],['Clay (Cly)','< 0.002']]);
+      ['Boulders (Bo)','> 200'],['Cobbles (Co)','63â€“200'],
+      ['Coarse gravel (cGr)','19â€“63'],['Medium gravel (mGr)','6.7â€“19'],['Fine gravel (fGr)','2.36â€“6.7'],
+      ['Coarse sand (cSa)','0.6â€“2.36'],['Medium sand (mSa)','0.21â€“0.6'],['Fine sand (fSa)','0.075â€“0.21'],
+      ['Silt (Si)','0.002â€“0.075'],['Clay (Cly)','< 0.002']]);
     h+=refTable('Secondary & minor components (Table 2)',['In coarse soils','Threshold'],[
-      ['trace clay/silt','fines ≤ 5%'],['with clay/silt','fines >5–12%'],['prefix silty/clayey','fines > 12%'],
-      ['trace sand/gravel','coarse ≤ 15%'],['with sand/gravel','coarse >15–30%'],['prefix sandy/gravelly','coarse > 30%']]);
+      ['trace clay/silt','fines â‰¤ 5%'],['with clay/silt','fines >5â€“12%'],['prefix silty/clayey','fines > 12%'],
+      ['trace sand/gravel','coarse â‰¤ 15%'],['with sand/gravel','coarse >15â€“30%'],['prefix sandy/gravelly','coarse > 30%']]);
     h+=refTable('Coarse grained classification (Table 9)',['Symbol','Typical name'],[
-      ['GW','gravel / gravel-sand, little or no fines, well graded (≤5% fines)'],
-      ['GP','gravel / gravel-sand, uniform (≤5% fines)'],
-      ['GM','gravel-silt, gravel-sand-silt (≥12% silty fines)'],
-      ['GC','gravel-clay, gravel-sand-clay (≥12% clayey fines)'],
-      ['SW','sand / gravel-sand, well graded (≤5% fines)'],
-      ['SP','sand / gravel-sand, uniform (≤5% fines)'],
-      ['SM','sand-silt mixtures (≥12% silty fines)'],
-      ['SC','sand-clay mixtures (≥12% clayey fines)'],
+      ['GW','gravel / gravel-sand, little or no fines, well graded (â‰¤5% fines)'],
+      ['GP','gravel / gravel-sand, uniform (â‰¤5% fines)'],
+      ['GM','gravel-silt, gravel-sand-silt (â‰¥12% silty fines)'],
+      ['GC','gravel-clay, gravel-sand-clay (â‰¥12% clayey fines)'],
+      ['SW','sand / gravel-sand, well graded (â‰¤5% fines)'],
+      ['SP','sand / gravel-sand, uniform (â‰¤5% fines)'],
+      ['SM','sand-silt mixtures (â‰¥12% silty fines)'],
+      ['SC','sand-clay mixtures (â‰¥12% clayey fines)'],
       ['dual, e.g. SP-SC','fines between 5% and 12%']]);
     h+=refTable('Fine grained classification (Table 10)',['Symbol','Typical name'],[
       ['ML','inorganic silt, very fine sand, rock flour, low plasticity'],
@@ -2816,18 +2816,18 @@
       ['OH','organic clay of medium to high plasticity, organic silt'],
       ['Pt','peat, highly organic soil']]);
     h+=refTable('Plasticity (Table 6)',['Term','Liquid limit'],[
-      ['Non-plastic','—'],['Low plasticity (LP)','silt ≤50 / clay ≤35'],
-      ['Medium plasticity (MP)','clay >35–50'],['High plasticity (HP)','> 50']]);
+      ['Non-plastic','â€”'],['Low plasticity (LP)','silt â‰¤50 / clay â‰¤35'],
+      ['Medium plasticity (MP)','clay >35â€“50'],['High plasticity (HP)','> 50']]);
     h+=refTable('Moisture condition (Cl. 6.1.7)',['Coarse grained','Field feel'],[
       ['Dry','non-cohesive, free running'],
       ['Moist','feels cool, darkened, sticks together'],
       ['Wet','free water forms when handling']]);
-    h+=refTable('Moisture — fine grained (Cl. 6.1.7)',['Description','Shorthand'],[
-      ['Moist, dry of plastic limit','w < PL'],['Moist, near plastic limit','w ≈ PL'],
-      ['Moist, wet of plastic limit','w > PL'],['Wet, near liquid limit','w ≈ LL'],['Wet, wet of liquid limit','w > LL']]);
+    h+=refTable('Moisture â€” fine grained (Cl. 6.1.7)',['Description','Shorthand'],[
+      ['Moist, dry of plastic limit','w < PL'],['Moist, near plastic limit','w â‰ˆ PL'],
+      ['Moist, wet of plastic limit','w > PL'],['Wet, near liquid limit','w â‰ˆ LL'],['Wet, wet of liquid limit','w > LL']]);
     h+=refTable('Rock strength (Table 19)',['Term','UCS (MPa)','Is(50) MPa'],[
-      ['Very Low (VL)','0.6–2','0.03–0.1'],['Low (L)','2–6','0.1–0.3'],['Medium (M)','6–20','0.3–1'],
-      ['High (H)','20–60','1–3'],['Very High (VH)','60–200','3–10'],['Extremely High (EH)','> 200','> 10']]);
+      ['Very Low (VL)','0.6â€“2','0.03â€“0.1'],['Low (L)','2â€“6','0.1â€“0.3'],['Medium (M)','6â€“20','0.3â€“1'],
+      ['High (H)','20â€“60','1â€“3'],['Very High (VH)','60â€“200','3â€“10'],['Extremely High (EH)','> 200','> 10']]);
     h+=refTable('Weathering (Table 20)',['Term','Meaning'],[
       ['Residual Soil (RS)','soil properties; no original structure visible'],
       ['Extremely Weathered (XW)','soil properties; original texture still visible'],
@@ -2836,9 +2836,9 @@
       ['Slightly Weathered (SW)','partial discolouration along joints'],
       ['Fresh (FR)','no sign of decomposition']]);
     h+=refTable('Duricrust grade (Tables 18 & 25)',['Grade','Description'],[
-      ['DI — massive / hardpan','> 90% duricrust, continuous framework'],
-      ['DII — vuggy / patchy','50–90% duricrust framework'],
-      ['DIII — nodular / fragmental','< 50%; described as a soil']]);
+      ['DI â€” massive / hardpan','> 90% duricrust, continuous framework'],
+      ['DII â€” vuggy / patchy','50â€“90% duricrust framework'],
+      ['DIII â€” nodular / fragmental','< 50%; described as a soil']]);
     h+=refTable('SPT reporting (AS 1289.6.3.1)',['Case','Report'],[
       ['Full penetration','N = sum of 2nd + 3rd increments'],
       ['30 blows < 100 mm','test discontinued, N not reported'],
@@ -2857,7 +2857,7 @@
      Redraws the Opifex BOREHOLE LOG sheet: A4 portrait, 0.1 m depth ticks,
      4 m per sheet, merged vertical runs for the narrow side columns.
      The Consistency/Relative Density column prints the FIELD-assessed value
-     only — the DCP-interpreted value stays the office/macro's job.          */
+     only â€” the DCP-interpreted value stays the office/macro's job.          */
   // Logo arrives as a base64 data URI from the companion opifex-logo.js, which
   // is deterministic (no image-load race, no canvas, no CORS). A text wordmark
   // is drawn only if that file is genuinely absent.
@@ -2873,19 +2873,21 @@
     var orig=doc.setFontSize.bind(doc);
     doc.setFontSize=function(pt){ return orig(pt*PDF_SCALE); };
   }
+  /* Widths are the issued sheet's own, measured off the OG-26-062 logs:
+     column rules fall at 8, 16, 24, 35, 45, 118, 126, 140, 149, 158, 202 mm.
+     They total 194 mm and must keep doing so - the frame is drawn from L to
+     R, so giving one column a millimetre means taking it off another.
+     Consistency / Relative Density carries "Medium Dense" on two lines and
+     needs the room; the description gives it up and still fits.            */
   var COLS = [
-    // 10 mm, not 8: a short band carrying "Very Hard to Refusal" needs two
-    // stacked lines, and at 8 mm they sat on top of each other.
-    {k:'exc',   w:10, label:'Excavation resistance', rot:true},
+    {k:'exc',   w:8,  label:'Excavation resistance', rot:true},
     {k:'gw',    w:8,  label:'Groundwater',           rot:true},
     {k:'depth', w:11, label:'Depth (m)',             rot:true},
     {k:'cls',   w:10, label:'Classification',        rot:true},
-    {k:'desc',  w:75, label:'Material Description',  rot:false,
+    {k:'desc',  w:73, label:'Material Description',  rot:false,
       sub:'Soil type, plasticity OR particle size & angularity, colour; secondary; minor components.'},
     {k:'moist', w:8,  label:'Moisture Condition',    rot:true},
-    // Narrower than it was: the width went to the description instead. Where a
-    // long term will not fit, the short form (MD, VD, VSt) is printed.
-    {k:'cons',  w:10, label:'Consistency / Relative Density', rot:true},
+    {k:'cons',  w:14, label:'Consistency / Relative Density', rot:true},
     {k:'dcp',   w:9,  label:'DCP',                   rot:true},
     {k:'samp',  w:9,  label:'Samples or Field tests',rot:true},
     {k:'rem',   w:44, label:'Field Records/Comments',rot:false,
@@ -2928,7 +2930,7 @@
        SAND:  0-2 -> Loose | 3-7 -> Medium Dense | 8-14 -> Dense | 15+ -> Very Dense
      The workbook's own readings started at 2; 0 and 1 counting as Loose was
      confirmed by the user. Every reading in that workbook was SAND, so no CLAY
-     mapping could be recovered — clay returns nothing rather than a guess.
+     mapping could be recovered â€” clay returns nothing rather than a guess.
      Terms themselves are AS 1726:2017 Table 12.                          */
   function autoDensityTerm(blows, soil){
     var n=blowNum(blows);
@@ -2953,14 +2955,14 @@
     return t||null;
   }
   function dcpReadingsFor(b){ var t=dcpTestFor(b); return t?t.readings:null; }
-  // "DCP refusal on possible Laterite" — as the reference logs record it
+  // "DCP refusal on possible Laterite" â€” as the reference logs record it
   function dcpEndNote(t){
     if(!t) return '';
     var why=t.refusalNote||'';
     var how=t.refusalType||'';
     if(!why && !how) return '';
     if(/refusal/i.test(how)) return 'DCP refusal'+(why?' on '+why:'')+'.';
-    if(how) return 'DCP '+how.toLowerCase()+(why?' — '+why:'')+'.';
+    if(how) return 'DCP '+how.toLowerCase()+(why?' â€” '+why:'')+'.';
     return 'DCP refusal on '+why+'.';
   }
   /* ---- text fitting: nothing may leave its column ---- */
@@ -2976,8 +2978,8 @@
     s=String(s==null?'':s);
     if(!s) return '';
     if(doc.getTextWidth(s)<=maxW) return s;
-    while(s.length>1 && doc.getTextWidth(s+'…')>maxW) s=s.slice(0,-1);
-    return s+'…';
+    while(s.length>1 && doc.getTextWidth(s+'â€¦')>maxW) s=s.slice(0,-1);
+    return s+'â€¦';
   }
   // label + bold value inside a fixed cell, value clipped to what's left
   function labelValue(doc, label, value, x, y, cellW, size){
@@ -3000,14 +3002,14 @@
     if(cur) out.push(cur);
     return out.filter(function(r){ return r.value; });
   }
-  // Vertical text reads top-to-bottom (-90°). jsPDF does not honour
-  // align:'center' on rotated text, so the anchor is computed by hand: at -90°
+  // Vertical text reads top-to-bottom (-90Â°). jsPDF does not honour
+  // align:'center' on rotated text, so the anchor is computed by hand: at -90Â°
   // the string runs downward, so centring means starting at mid - halfTextWidth.
   function vdraw(doc, s, x, mid){
     doc.text(String(s), x, mid-doc.getTextWidth(String(s))/2, {angle:-90, baseline:'middle'});
   }
   // Rotated label centred in a vertical run. Shrinks, then wraps to 2 lines,
-  // then truncates — it never overruns the run it belongs to.
+  // then truncates â€” it never overruns the run it belongs to.
   // Keeps the requested font size: wraps onto as many stacked lines as the
   // column can hold, and only shrinks if it genuinely cannot fit even then.
   // One line, running top to bottom, shrunk until it fits its run. Stacking
@@ -3172,7 +3174,7 @@
       doc.text(fitStr(doc, right[i][1], (R-1.5)-(xSplit+1.5+lw)), R-1.5, y+4, {align:'right'});
       y+=rowH;
     }
-    // solid rule closing the client/project block — the rig details below are a different kind of record
+    // solid rule closing the client/project block â€” the rig details below are a different kind of record
     doc.rect(L, infoTop, R-L, y-infoTop);
     doc.setLineWidth(0.6); doc.line(L,y,R,y); doc.setLineWidth(0.25);
     /* ---- drilling rows: three fixed segments ---- */
@@ -3497,7 +3499,7 @@
   }
 
   /* ============================================================ DCP PDF
-     Landscape A4, three tests per sheet, bar-per-100 mm against depth —
+     Landscape A4, three tests per sheet, bar-per-100 mm against depth â€”
      the shape of the DCP output sheets, to AS 1289.6.3.2.              */
   function blowNum(v){
     var m=String(v==null?'':v).match(/-?\d+(\.\d+)?/);
@@ -3571,12 +3573,13 @@
       doc.text(doc.splitTextToSize(note, w-4), x+2, pb+4);
     }
   }
-  // Spread the tests evenly across the sheets instead of filling fours and
-  // leaving a remainder: 5 goes 3+2, 6 goes 3+3, 7 goes 4+3, 9 goes 3+3+3.
-  // Chart width stays as if four were on the page, so a chart is the same
-  // size on every sheet and they still compare against each other.
+  // Three to a sheet, as the issued DCP sheets are set out: on an A4
+  // landscape that gives each chart a 74 mm plot box at 95 mm centres.
+  // Tests are still spread evenly rather than filling threes and leaving a
+  // remainder: 4 goes 2+2, 6 goes 3+3, 7 goes 3+2+2.
+  var DCP_PER_PAGE = 3;
   function dcpPageSplit(n, perPage){
-    perPage=perPage||4;
+    perPage=perPage||DCP_PER_PAGE;
     var pages=Math.max(1, Math.ceil(n/perPage));
     var base=Math.floor(n/pages), extra=n%pages, out=[];
     for(var i=0;i<pages;i++) out.push(base + (i<extra ? 1 : 0));
@@ -3587,7 +3590,10 @@
     var blockH=28, bodyBot=210-8-blockH;
     doc.setDrawColor(0); doc.setLineWidth(0.25);
 
-    var perPage=4, gap=4, cw=(R-L-gap*(perPage-1))/perPage;
+    // Width always comes from DCP_PER_PAGE, never from how many landed on
+    // this sheet, so an uneven split (7 as 3+2+2) still draws every chart
+    // the same size and the sheets stay comparable.
+    var perPage=DCP_PER_PAGE, gap=4, cw=(R-L-gap*(perPage-1))/perPage;
     var pageDepth=dcpDepthFor(tests);
     tests.forEach(function(t,i){
       drawDcpChart(doc, t, L+i*(cw+gap), T, cw, bodyBot-T-4, pageDepth);
@@ -3622,11 +3628,11 @@
   // data URI, bypassing the viewer save prompt. Used to produce a PDF file
   // outside the app; harmless when unused.
   function exportDcpPdf(tests, filename){
-    if(!window.jspdf || !window.jspdf.jsPDF){ toast('PDF engine still loading — try again in a moment'); return; }
+    if(!window.jspdf || !window.jspdf.jsPDF){ toast('PDF engine still loading â€” try again in a moment'); return; }
     if(!tests.length){ toast('No DCP tests to export yet'); return; }
     var doc=new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:'landscape'});
     applyScale(doc);
-    var split=dcpPageSplit(tests.length,4), from=0;
+    var split=dcpPageSplit(tests.length,DCP_PER_PAGE), from=0;
     for(var p=0;p<split.length;p++){
       if(p>0) doc.addPage();
       drawDcpPage(doc, tests.slice(from, from+split[p]), p, split.length);
@@ -3647,7 +3653,7 @@
   }
 
   function makeLogPdf(boreholes){
-    if(!window.jspdf || !window.jspdf.jsPDF){ toast('PDF engine still loading — try again in a moment'); return null; }
+    if(!window.jspdf || !window.jspdf.jsPDF){ toast('PDF engine still loading â€” try again in a moment'); return null; }
     var doc=new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:'portrait'});
     applyScale(doc);
     var first=true;
@@ -3780,7 +3786,7 @@
       if(!String(b.coordE||'').trim() || !String(b.coordN||'').trim())
         chk(soft,W,'No coordinates','"Coordinates:" prints blank - fine if the holes were not picked up.',g);
       else if(b.gps && b.gps.accuracy!=null && b.gps.accuracy>20)
-        chk(soft,W,'GPS fix only ±'+b.gps.accuracy+' m',
+        chk(soft,W,'GPS fix only Â±'+b.gps.accuracy+' m',
             'Good enough to place the hole on a plan, not to set it out from.',g);
       if(!String(b.rl||'').trim())
         chk(soft,W,'No reduced level','"RL(m):" prints blank.',g);
@@ -3997,7 +4003,7 @@
     document.getElementById('setPdfScale').value = String(STATE.settings.pdfScale||1);
     document.getElementById('setAutoDensity').checked = STATE.settings.autoDensity!==false;
     document.getElementById('storageNote').textContent = db
-      ? 'Synced to this artifact\'s shared record — Claude can read it back directly next time.'
+      ? 'Synced to this artifact\'s shared record â€” Claude can read it back directly next time.'
       : 'Saved on this device only (localStorage). Export a file before switching devices.';
     renderBackupNote();
   }
@@ -4050,7 +4056,7 @@
     el.innerHTML='<h2 style="margin-bottom:6px;"><span class="dot"></span>'+esc(head)+'</h2>'+
       '<p class="helptext" style="margin-bottom:'+(state==='ok'?'0':'10px')+';">'+esc(body)+'</p>'+
       (state==='ok' ? ''
-        : '<div class="btn-row"><button class="btn primary" id="backupNow">⤓ Back up now (.json)</button></div>');
+        : '<div class="btn-row"><button class="btn primary" id="backupNow">â¤“ Back up now (.json)</button></div>');
     var btn=document.getElementById('backupNow');
     if(btn) btn.addEventListener('click', exportProjectJson);
   }
@@ -4110,7 +4116,7 @@
   function clipboardFallback(filename, text){
     try{
       navigator.clipboard.writeText(text).then(function(){
-        toast('Downloads unavailable here — copied '+filename+' to clipboard instead');
+        toast('Downloads unavailable here â€” copied '+filename+' to clipboard instead');
       }).catch(function(){ toast('Could not save or copy '+filename); });
     }catch(e){ toast('Could not save or copy '+filename); }
   }
@@ -4153,7 +4159,7 @@
       });
       (b.remarks||[]).forEach(function(o){
         if(o.text) rows.push([b.id,o.depth,'','','','','','','','','',o.text,'','']);
-      });      rows.push([b.id+' — end of hole','',b.terminationDepth,
+      });      rows.push([b.id+' â€” end of hole','',b.terminationDepth,
         'Termination: '+(b.terminationReason||'')+(b.terminationReason==='Other'?': '+b.terminationOther:''),
         '','','', b.gwEncountered?('GW at '+b.gwDepth+'m'):'GNE','','','','', b.flag?'Y':'', b.flagNote]);
     });
@@ -4513,7 +4519,7 @@
         return;
       }
       if(/\bhammer bounce\b|\bbounce\b/.test(s)){
-        DCP_VOICE.push('HB'); DCP_VOICE.end('Refusal — hammer bounce (HB)');
+        DCP_VOICE.push('HB'); DCP_VOICE.end('Refusal â€” hammer bounce (HB)');
         stopVoice('Hammer bounce - test ended'); return;
       }
       if(/\brefusal\b|\brefused\b|\brefuse\b/.test(s)){
@@ -4530,7 +4536,7 @@
       var nums=spokenIntegers(s);
       if(!nums.length){ voiceSay('Heard "'+s+'" - not a number'); return; }
       nums.forEach(function(n){ DCP_VOICE.push(String(n)); });
-      voiceSay(nums.join(', ')+'  →  next '+DCP_VOICE.nextDepth());
+      voiceSay(nums.join(', ')+'  â†’  next '+DCP_VOICE.nextDepth());
       return;
     }
 
@@ -4549,7 +4555,7 @@
   function stopVoice(msg){
     VOICE.on=false;
     try{ if(VOICE.rec) VOICE.rec.stop(); }catch(e){}
-    if(VOICE.btn){ VOICE.btn.textContent='🎤'; VOICE.btn.setAttribute('aria-pressed','false');
+    if(VOICE.btn){ VOICE.btn.textContent='ðŸŽ¤'; VOICE.btn.setAttribute('aria-pressed','false');
       VOICE.btn.style.background='var(--surface)'; VOICE.btn.style.color='var(--ink)'; }
     if(VOICE.chip) VOICE.chip.hidden=true;
     if(msg) toast(msg);
@@ -4583,7 +4589,7 @@
     rec.onend=function(){ if(VOICE.on){ try{ rec.start(); }catch(e){} } };
     VOICE.rec=rec; VOICE.on=true;
     try{ rec.start(); }catch(e){ stopVoice('Could not start the microphone'); return; }
-    if(VOICE.btn){ VOICE.btn.textContent='■'; VOICE.btn.setAttribute('aria-pressed','true');
+    if(VOICE.btn){ VOICE.btn.textContent='â– '; VOICE.btn.setAttribute('aria-pressed','true');
       VOICE.btn.style.background='var(--flag)'; VOICE.btn.style.color='#fff'; }
     if(VOICE.chip){ VOICE.chip.hidden=false; }
     voiceChipIdle();
@@ -4601,7 +4607,7 @@
       +'padding:8px 12px;font:600 13px/1.3 Arial,Helvetica,sans-serif;color:var(--ink);'
       +'box-shadow:0 4px 14px rgba(0,0,0,.14);overflow-wrap:anywhere');
     var b=document.createElement('button');
-    b.type='button'; b.id='voiceBtn'; b.title='Voice entry'; b.textContent='🎤';
+    b.type='button'; b.id='voiceBtn'; b.title='Voice entry'; b.textContent='ðŸŽ¤';
     b.setAttribute('aria-pressed','false');
     b.setAttribute('style','position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));'
       +'z-index:9998;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);'
@@ -4644,35 +4650,53 @@
 
   // The furniture every sheet carries: rule, logo, title, header block,
   // project number, sheet number, footer and the green/grey bar.
-  function deckChrome(slide, title, headerLines, sheetNo, sheetCount, barY, barX, barW){
+  /* `opt` carries the places where the Site Photography sheet differs from
+     the Borehole Photography one. Both were measured off the firm's own
+     issued decks for OG-26-062, and they genuinely do not agree - the site
+     sheet sets its corner cells in 10 pt and sits them a few points further
+     right. The defaults are the borehole sheet's, which already matches. */
+  function deckChrome(slide, title, headerLines, sheetNo, sheetCount, barY, barX, barW, opt){
     var pr=STATE.project;
+    opt = opt || {};
+    var cellPt   = opt.cellPt   || 8.5;      // Project # / Sheet No. / values
+    var hdrY     = opt.hdrY     || 139.6;
+    var hdrH     = opt.hdrH     || 213.3;
+    var titleX   = opt.titleX   || 631.4;
+    var titleW   = opt.titleW   || 130;
+    var addrY    = opt.addrY    || 519;
+    var addrW    = opt.addrW    || 300;
+    var lblX     = opt.lblX     || 639;      // "Project #" / "Sheet No."
+    var valX     = opt.valX     || 692.5;    // job number
+    var shX      = opt.shX      || 694;      // "n of m"
+    var shY      = opt.shY      || 487;
+
     slide.addShape('line', {x:inch(628.1), y:inch(17.9), w:0, h:inch(485.9),
       line:{color:OG_GREEN, width:1.5}});
     if(typeof __OPIFEX_LOGO!=='undefined')
       slide.addImage({data:__OPIFEX_LOGO, x:inch(638.6), y:inch(18.5), w:inch(124.6), h:inch(39.8)});
-    slide.addText(title, {x:inch(631.4), y:inch(82.6), w:inch(130), h:inch(39.8),
+    slide.addText(title, {x:inch(titleX), y:inch(82.6), w:inch(titleW), h:inch(39.8),
       fontFace:'Arial', fontSize:12, bold:true, align:'center', valign:'top', color:'000000'});
 
-    // not bold - his markup on the borehole sheet
-    slide.addText(headerLines.join('\n'), {x:inch(631.4), y:inch(139.6), w:inch(148.6), h:inch(213.3),
-      fontFace:'Arial', fontSize:10, bold:false, color:'000000', valign:'top', lineSpacingMultiple:1.15});
+    // headerLines may be plain strings, or run objects for a bold label
+    slide.addText(opt.headerRuns || headerLines.join('\n'),
+      {x:inch(631.4), y:inch(hdrY), w:inch(148.6), h:inch(hdrH),
+       fontFace:'Arial', fontSize:10, bold:false, color:'000000', valign:'top',
+       lineSpacingMultiple:1.15});
 
-    // 9 pt, not 10: PptxGenJS wraps where PowerPoint's own box did not, and
-    // "Project #" broke onto a second line over the top of "Sheet No."
-    slide.addText('Project #', {x:inch(639), y:inch(472.3), w:inch(50), h:inch(13),
-      fontFace:'Arial', fontSize:8.5, color:'000000', margin:0});
-    slide.addText('Sheet No.', {x:inch(639), y:inch(487.9), w:inch(50), h:inch(14.6),
-      fontFace:'Arial', fontSize:8.5, color:'000000', margin:0});
+    slide.addText('Project #', {x:inch(lblX), y:inch(472.3), w:inch(50), h:inch(13),
+      fontFace:'Arial', fontSize:cellPt, color:'000000', margin:0});
+    slide.addText('Sheet No.', {x:inch(lblX), y:inch(487.9), w:inch(50), h:inch(14.6),
+      fontFace:'Arial', fontSize:cellPt, color:'000000', margin:0});
     slide.addShape('line', {x:inch(688.8), y:inch(472.3), w:0, h:inch(24),
       line:{color:OG_GREEN, width:1}});
-    slide.addText((pr.jobNumber||'')+(pr.jobNumber?'-001':''), {x:inch(692.5), y:inch(471.6),
-      w:inch(88), h:inch(13.6), fontFace:'Arial', fontSize:8.5, color:'000000', margin:0});
-    slide.addText(sheetNo+' of '+sheetCount, {x:inch(694), y:inch(487), w:inch(60), h:inch(20.3),
-      fontFace:'Arial', fontSize:8.5, color:'000000', margin:0});
+    slide.addText((pr.jobNumber||'')+(pr.jobNumber?'-001':''), {x:inch(valX), y:inch(471.6),
+      w:inch(88), h:inch(13.6), fontFace:'Arial', fontSize:cellPt, color:'000000', margin:0});
+    slide.addText(sheetNo+' of '+sheetCount, {x:inch(shX), y:inch(shY), w:inch(60), h:inch(20.3),
+      fontFace:'Arial', fontSize:cellPt, color:'000000', margin:0});
 
     slide.addShape('line', {x:inch(24.1), y:inch(519.5), w:inch(726.8), h:0,
       line:{color:OG_GREEN, width:1}});
-    slide.addText('160 Beaufort Street, Perth WA 6000', {x:inch(26), y:inch(519), w:inch(300), h:inch(12.5),
+    slide.addText('160 Beaufort Street, Perth WA 6000', {x:inch(26), y:inch(addrY), w:inch(addrW), h:inch(12.5),
       fontFace:'Arial', fontSize:7, color:'000000'});
 
     // the ten-segment bar, alternating green and grey
@@ -4690,35 +4714,102 @@
             'Date: '+fmtDate(pr.date)];
   }
 
+  /* ---- Site Photography sheet -------------------------------------------
+     Set out from the firm's own issued deck for OG-26-062, measured off the
+     file: the first photograph gets a sheet to itself as a hero frame, and
+     every sheet after it carries four in a 2 x 2 grid. Frames, captions and
+     the corner cells are that deck's own coordinates, in points.
+
+     The caption is two runs, not one: "Photograph n:" in bold green, then
+     the description in plain black - on every photograph, not only the
+     first. 12 pt is the deck's own default text size.
+  ----------------------------------------------------------------------- */
+  var OG_CAP_GREEN='06AD06';          // the caption green, which is not OG_GREEN
+  var SITE_HERO = {img:{x:57.0, y:60.0, w:560.0, h:315.0}, cap:{x:137.0, y:383.0, w:400.0}};
+  var SITE_GRID = [
+    {img:{x: 22.4, y: 31.6, w:253.0, h:189.7}, cap:{x:  3.9, y:228.6, w:290.0}},
+    {img:{x:319.5, y: 31.6, w:253.0, h:189.7}, cap:{x:296.0, y:228.6, w:300.0}},
+    {img:{x: 22.4, y:280.2, w:253.0, h:189.7}, cap:{x:  3.9, y:470.4, w:290.0}},
+    {img:{x:319.5, y:280.2, w:253.0, h:189.7}, cap:{x:296.0, y:470.4, w:300.0}}
+  ];
+  // The site sheet writes its date out long - "03 Dec 2026" - where the log
+  // sheets use dd/mm/yyyy.
+  var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmtDateLong(s){
+    var t=fmtDate(s), m=String(t).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if(!m) return t;
+    var mi=parseInt(m[2],10)-1;
+    return MONTHS[mi] ? (m[1]+' '+MONTHS[mi]+' '+m[3]) : t;
+  }
+  // label bold, value plain, a blank line between each - as the deck has it
+  function siteHeaderRuns(){
+    var pr=STATE.project;
+    var rows=[['Client:', pr.client||''], ['Project:', pr.projectName||''],
+              ['Location:', pr.location||''], ['Date:', fmtDateLong(pr.date)],
+              ['Test:', 'General site photos']];
+    var runs=[];
+    rows.forEach(function(r, i){
+      runs.push({text:r[0], options:{bold:true, breakLine:false}});
+      runs.push({text:' '+r[1], options:{bold:false, breakLine:true}});
+      if(i<rows.length-1) runs.push({text:'', options:{breakLine:true}});
+    });
+    return runs;
+  }
+  /* PowerPoint grows a caption box to fit its text (spAutoFit): one line is
+     21.8 pt tall, each further line adds 14.6. PptxGenJS has no auto-fit, so
+     the lines are counted here - measured on a canvas at the same 12 pt
+     Arial - and the box given the height PowerPoint would have given it. */
+  var capCtx=null;
+  function capLines(boldPart, rest, wPt){
+    try{
+      if(!capCtx) capCtx=document.createElement('canvas').getContext('2d');
+      capCtx.font='bold 12px Arial';
+      var w=capCtx.measureText(boldPart).width;
+      capCtx.font='12px Arial';
+      w+=capCtx.measureText(rest).width;
+      return Math.max(1, Math.ceil(w/Math.max(1,wPt-6)));   // 3 pt inset each side
+    }catch(e){ return 2; }                                   // can't measure: leave room
+  }
+  function siteCaption(slide, ph, n, cap){
+    var body=(ph.caption||'')+
+             (ph.direction?(', '+ph.direction.charAt(0).toLowerCase()+ph.direction.slice(1)):'');
+    if(body && body.slice(-1)!=='.') body+='.';
+    var lead='Photograph '+n+':';
+    var h=21.8+(capLines(lead, ' '+body, cap.w)-1)*14.6;
+    slide.addText([
+      {text:lead,     options:{bold:true,  color:OG_CAP_GREEN}},
+      {text:' '+body, options:{bold:false, color:'000000'}}
+    ], {x:inch(cap.x), y:inch(cap.y), w:inch(cap.w), h:inch(h),
+        fontFace:'Arial', fontSize:12, align:'center', valign:'top'});
+  }
+  function sitePlace(slide, ph, idx, images, f){
+    var img=images[ph.id];
+    if(img) slide.addImage({data:img, x:inch(f.img.x), y:inch(f.img.y), w:inch(f.img.w), h:inch(f.img.h)});
+    else slide.addShape('rect', {x:inch(f.img.x), y:inch(f.img.y), w:inch(f.img.w), h:inch(f.img.h),
+      fill:{color:'EFEFEF'}, line:{color:'BBBBBB', width:1}});
+    siteCaption(slide, ph, idx+1, f.cap);
+  }
   function makeSitePptx(photos, images){
     var p=new PptxGenJS();
     p.defineLayout({name:'OG', width:inch(780), height:inch(540)});
     p.layout='OG';
-    var perSheet=3, sheets=Math.max(1, Math.ceil(photos.length/perSheet));
-    // hero frame, then the two below it
-    var frames=[
-      {img:{x:87.7, y:18.8, w:417.9, h:202.1}, cap:{x:150, y:231.9, w:306, h:13.1}},
-      {img:{x:6.6,  y:285.0, w:292.3, h:164.4}, cap:{x:10,  y:456.6, w:285, h:13.1}},
-      {img:{x:318.8,y:283.6, w:292.3, h:164.4}, cap:{x:318, y:456.6, w:285, h:13.1}}
-    ];
+    // sheet 1 carries the hero on its own; the rest take four apiece
+    var rest=Math.max(0, photos.length-1);
+    var sheets=1+Math.ceil(rest/4);
+    var siteOpt={cellPt:10, hdrY:141.3, hdrH:140.6, titleX:634.1, titleW:125.1,
+                 addrY:520.0, addrW:624, lblX:641.4, valX:695.4, shX:696.8, shY:486.1,
+                 headerRuns:siteHeaderRuns()};
     for(var s=0; s<sheets; s++){
       var slide=p.addSlide();
-      deckChrome(slide, 'Project\nPhotography',
-        headerCommon().concat(['', 'Test: General site photos']),
-        s+1, sheets, 497.6, 57, 510.3);
-      for(var k=0; k<perSheet; k++){
-        var idx=s*perSheet+k, ph=photos[idx];
-        if(!ph) break;
-        var f=frames[k], img=images[ph.id];
-        if(img) slide.addImage({data:img, x:inch(f.img.x), y:inch(f.img.y), w:inch(f.img.w), h:inch(f.img.h)});
-        else slide.addShape('rect', {x:inch(f.img.x), y:inch(f.img.y), w:inch(f.img.w), h:inch(f.img.h),
-          fill:{color:'EFEFEF'}, line:{color:'BBBBBB', width:1}});
-        var txt='Photograph '+(idx+1)+':  '+(ph.caption||'')+
-                (ph.direction?(', '+ph.direction.charAt(0).toLowerCase()+ph.direction.slice(1)):'')+'.';
-        // only the first photograph of the deck is green; the rest are black
-        slide.addText(txt, {x:inch(f.cap.x), y:inch(f.cap.y), w:inch(f.cap.w), h:inch(26),
-          fontFace:'Arial', fontSize:10, bold:true, align:'center', valign:'top',
-          color: idx===0 ? OG_GREEN : '000000'});
+      deckChrome(slide, 'Project\nPhotography', [], s+1, sheets, 501.9, 57, 510.3, siteOpt);
+      if(s===0){
+        if(photos[0]) sitePlace(slide, photos[0], 0, images, SITE_HERO);
+      } else {
+        for(var k=0; k<4; k++){
+          var idx=1+(s-1)*4+k, ph=photos[idx];
+          if(!ph) break;
+          sitePlace(slide, ph, idx, images, SITE_GRID[k]);
+        }
       }
     }
     return p;
@@ -4736,7 +4827,7 @@
     for(var s=0; s<sheets; s++){
       var slide=p.addSlide();
       deckChrome(slide, 'Borehole\nPhotography',
-        headerCommon().concat(['', 'Borehole: As annotated', '', 'Inclination (°):  90', '', 'Depths: As annotated']),
+        headerCommon().concat(['', 'Borehole: As annotated', '', 'Inclination (Â°):  90', '', 'Depths: As annotated']),
         s+1, sheets, strips[1].bar, strips[1].barX, 463.6);
       for(var k=0; k<perSheet; k++){
         var idx=s*perSheet+k, ph=photos[idx];
@@ -4879,7 +4970,7 @@
         try{
           var doc=new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:'landscape'});
           applyScale(doc);
-          var split=dcpPageSplit(tests.length,4), from=0;
+          var split=dcpPageSplit(tests.length,DCP_PER_PAGE), from=0;
           for(var p=0;p<split.length;p++){
             if(p>0) doc.addPage();
             drawDcpPage(doc, tests.slice(from, from+split[p]), p, split.length);
