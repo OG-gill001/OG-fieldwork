@@ -1,4 +1,4 @@
-﻿<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="application-name" content="OG Fieldwork">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1024,6 +1024,7 @@
   var ACTIVE = null;   // active project id
   var STATE = null;    // === PROJECTS[ACTIVE]
   var db=null, dbSaveTimer=null, downloads=null, currentDeck='site';
+    window.claude.use('downloads').then(function(ns){ downloads=ns; }).catch(function(){ downloads=null; });
   var photoThumbs = {}; // in-memory previews; the real images live in IndexedDB
 
   /* ---- photo images ----------------------------------------------------
@@ -1388,7 +1389,7 @@
         }).catch(function(){});
       });
     }).catch(function(){ setSyncState('local'); });
-    window.claude.use('downloads').then(function(ns){ downloads=ns; }).catch(function(){ downloads=null; });
+    
   }
 
   /* ---------- project switcher ---------- */
@@ -3075,6 +3076,10 @@
     // column, the spacing is squeezed before the type shrinks, and a line is
     // never dropped - a clipped "Very Hard to Refusal" is a lost observation.
     var lines, lineH;
+    // a short band: keep the phrase on one line, smaller, rather than break it
+    var fs1=fs; doc.setFontSize(fs1);
+    if(doc.getTextWidth(s)<=avail-2){ vdraw(doc, s, cx, mid); return; }
+    doc.setFontSize(fs);
     for(var guard=0; guard<24; guard++){
       doc.setFontSize(fs);
       lines=doc.splitTextToSize(s, avail);
@@ -3250,15 +3255,15 @@
     for(var r=0;r<nRows;r++){
       var top=d0+r*ROW_M, mid=top+ROW_M/2;
       var past = (term!==null && top>=term-1e-6);
-      var iv = past?null:intervalAt(b, mid);
+      var iv = past?null:intervalAt(b, top+1e-4);
       var rd = readings ? readings[Math.round(top/ROW_M)] : null;
       var blows = rd ? rd.blows
                 : ((iv && iv.dcpInline && Math.abs(top-(num(iv.from)||0))<1e-6) ? iv.dcpInline : '');
+      if(b.firstSet && top<1e-6) blows='Set';
       var cons='';
-      if(iv){
-        if(iv.consistency) cons=consistencyFull(iv.consistency);
-        else if(autoOn && blows) cons=autoDensityTerm(blows, rd?(rd.soil||dcpT.soilType):(dcpT?dcpT.soilType:''));
-      }
+      if(b.densityBands){ var bd=b.densityBands.filter(function(q){ return mid>=q.from-1e-6 && mid<q.to-1e-6; })[0]; cons=bd?bd.text:''; }
+      else if(iv && iv.consistency) cons=consistencyFull(iv.consistency);
+      else if(autoOn && blows) cons=autoDensityTerm(blows, rd?(rd.soil||dcpT.soilType):(dcpT?dcpT.soilType:''));
       rows.push({ top:top, iv:iv, past:past,
         exc: iv?excavationPhrase(iv):'',
         gw : past?'':(b.gwEncountered?(num(b.gwDepth)!==null&&mid>=num(b.gwDepth)?'Groundwater':''):'Groundwater Not Encountered'),
@@ -3332,6 +3337,13 @@
       spans.push({a:it.row, b:Math.max(it.row+1,nextRow), need:h});
     });
 
+    // side-column phrases keep one size (8 pt) on one line: rows grow to fit them
+    doc.setFont('helvetica','normal'); doc.setFontSize(8);
+    ['exc','moist','cons'].forEach(function(k){
+      runs(rows.map(function(r6){ return r6[k]; })).forEach(function(run){
+        spans.push({a:run.from, b:run.to+1, need:doc.getTextWidth(String(run.value))+6});
+      });
+    });
     var weights=[], wi;
     for(wi=0;wi<nRows;wi++) weights.push(1);
     var H=bodyBot-bodyTop;
@@ -3377,7 +3389,7 @@
     }
 
     // DCP cells
-    doc.setFont('helvetica','normal'); doc.setFontSize(7);
+    doc.setFont('helvetica','normal'); doc.setFontSize(8);
     rows.forEach(function(row,r3){
       var yT=rowTop(r3), yB=rowTop(r3+1);
       doc.setLineWidth(0.12);
@@ -3393,8 +3405,9 @@
       runs(vals).forEach(function(run){
         var yT=rowTop(run.from), yB=rowTop(run.to+1);
         var cc=C[p[1]];
-        if(p[1]==='cons') htext(doc, run.value, cc.x, cc.w, yT, yB, 6.5, consistencyShort(run.value));
-        else vtext(doc, run.value, cc.x+cc.w/2, yT, yB, cc.w, 8);
+        if(p[1]!=='cons' && term!==null && term>d0 && term<d0+SHEET_M) yB=Math.min(yB, yAtDepth(term));
+        if(p[1]==='cons' && run.from>0){ doc.setLineWidth(0.12); doc.line(cc.x,yT,cc.x+cc.w,yT); doc.setLineWidth(0.25); }
+        vtext(doc, run.value, cc.x+cc.w/2, yT, yB, cc.w, 8);
         if(run.to+1<nRows){ doc.setLineWidth(0.12); doc.line(cc.x,yB,cc.x+cc.w,yB); doc.setLineWidth(0.25); }
       });
     });
@@ -3403,8 +3416,11 @@
     // and a struck water level is marked with a light blue rule at its depth.
     (function(){
       var cc=C.gw, gd=num(b.gwDepth);
-      vtext(doc, b.gwEncountered ? 'Groundwater' : 'Groundwater Not Encountered',
-            cc.x+cc.w/2, bodyTop, bodyBot, cc.w, 8);
+      var gwBot=(term!==null && term>d0 && term<d0+SHEET_M) ? yAtDepth(term) : bodyBot;
+      var gwTxt=b.gwEncountered ? 'Groundwater' : 'Groundwater Not Encountered';
+      doc.setFont('helvetica','normal'); doc.setFontSize(8);
+      if(!b.gwEncountered && doc.getTextWidth(gwTxt)>(gwBot-bodyTop)-0.8) gwTxt='GNE';
+      vtext(doc, gwTxt, cc.x+cc.w/2, bodyTop, gwBot, cc.w, 8);
       if(b.gwEncountered && gd!==null && gd>d0 && gd<=d0+SHEET_M){
         var gy=yAtDepth(gd);
         doc.setDrawColor(102,170,224); doc.setLineWidth(0.7);
@@ -3478,12 +3494,13 @@
     // end of borehole
     if(term!==null && term>d0 && term<=d0+SHEET_M){
       var ty=yAtDepth(term);
-      doc.setLineWidth(0.4); doc.line(L,ty,R,ty); doc.setLineWidth(0.25);
+      doc.setLineWidth(0.4); doc.line(L,ty,C.cons.x,ty); doc.line(C.dcp.x+C.dcp.w,ty,R,ty); doc.setLineWidth(0.25);
       doc.setFont('helvetica','normal'); doc.setFontSize(9);
       var reason=b.terminationReason==='Other'?b.terminationOther:b.terminationReason;
-      doc.text(fitStr(doc,'End of Borehole at '+b.terminationDepth+'m', C.desc.w-4),
+      doc.text(fitStr(doc,'End of Borehole at '+b.terminationDepth+' m.', C.desc.w-4),
                C.desc.x+C.desc.w/2, ty+5, {align:'center'});
       if(reason) doc.text(fitStr(doc, reason, C.desc.w-4), C.desc.x+C.desc.w/2, ty+9, {align:'center'});
+      if(!b.gwEncountered) doc.text(fitStr(doc, 'GNE - Groundwater Not Encountered', C.desc.w-4), C.desc.x+C.desc.w/2, ty+(reason?13:9), {align:'center'});
     }
 
     /* ---- footer ---- */
@@ -3551,6 +3568,7 @@
       if(top>pb-0.2) return;
       var n=blowNum(r.blows);
       var label=String(r.blows==null?'':r.blows);
+      if(i===0 && (STATE.boreholes||[]).some(function(bb){ return bb.id===t.boreholeId && bb.firstSet; })){ label='Set'; n=null; }
       // The top 100 mm counts like every other increment. It used to be held
       // back as a seating blow and drawn as no bar at all, which made it
       // invisible in the result.
@@ -3577,7 +3595,8 @@
   // landscape that gives each chart a 74 mm plot box at 95 mm centres.
   // Tests are still spread evenly rather than filling threes and leaving a
   // remainder: 4 goes 2+2, 6 goes 3+3, 7 goes 3+2+2.
-  var DCP_PER_PAGE = 3;
+  var DCP_PORTRAIT = true;
+  var DCP_PER_PAGE = DCP_PORTRAIT ? 2 : 3;
   function dcpPageSplit(n, perPage){
     perPage=perPage||DCP_PER_PAGE;
     var pages=Math.max(1, Math.ceil(n/perPage));
@@ -3586,8 +3605,8 @@
     return out;
   }
   function drawDcpPage(doc, tests, pageIdx, pageCount){
-    var pr=STATE.project, L=8, R=289, T=8;
-    var blockH=28, bodyBot=210-8-blockH;
+    var pr=STATE.project, L=8, R=DCP_PORTRAIT?202:289, T=8;
+    var blockH=DCP_PORTRAIT?34:28, bodyBot=(DCP_PORTRAIT?297:210)-8-blockH;
     doc.setDrawColor(0); doc.setLineWidth(0.25);
 
     // Width always comes from DCP_PER_PAGE, never from how many landed on
@@ -3600,6 +3619,30 @@
     });
 
     /* ---- title block ---- */
+    if(DCP_PORTRAIT){
+      var pb2=bodyBot, nR=4, rH=blockH/nR, lW=34, px=[L, L+60, L+110, R-lW];
+      doc.rect(L,pb2,R-L,blockH);
+      doc.line(R-lW, pb2, R-lW, pb2+blockH);
+      for(var q1=1;q1<nR;q1++) doc.line(L, pb2+q1*rH, R-lW, pb2+q1*rH);
+      for(var q2=1;q2<3;q2++) doc.line(px[q2], pb2, px[q2], pb2+blockH);
+      var tp=tests[0]||{};
+      var rowsP=[
+        [['Client:',pr.client],      ['Job No:',pr.jobNumber],                   ['Sheet:',(pageIdx+1)+' of '+pageCount]],
+        [['Project:',pr.projectName],['Test Date:',fmtDate(tp.testDate||pr.date)],['Method:','DCP - AS 1289.6.3.2']],
+        [['Location:',pr.location],  ['Engineer:',tp.engineer||pr.fieldEngineer],['Reviewed by:',tp.reviewed||'']],
+        [['',''],                    ['',''],                                     ['Review date:',fmtDate(tp.reviewDate||'')]]
+      ];
+      rowsP.forEach(function(cells,ri){
+        cells.forEach(function(c,ci){
+          labelValue(doc, c[0], c[1], px[ci]+1.5, pb2+ri*rH+rH/2+1.5, px[ci+1]-px[ci]-3, 8);
+        });
+      });
+      if(LOGO_IMG){ try{ doc.addImage(LOGO_IMG,'PNG',R-lW+2,pb2+blockH/2-5,lW-4,(lW-4)*10.8/34); }catch(e){} }
+      doc.setFont('helvetica','normal'); doc.setFontSize(6);
+      doc.text('DYNAMIC CONE PENETROMETER TESTS DONE IN ACCORDANCE WITH AS1289.6.3.2  |  HB: HAMMER BOUNCE (REFUSAL)',(L+R)/2, pb2+blockH+3, {align:'center'});
+      doc.text('0 = PENETRATION DUE TO HAMMER WEIGHT ONLY  |  R: REFUSAL',(L+R)/2, pb2+blockH+5.6, {align:'center'});
+      return;
+    }
     var by=bodyBot, rowH=blockH/3, logoW=42;
     var xs=[L, L+92, L+150, L+200, R-logoW];
     doc.rect(L,by,R-L,blockH);
@@ -3630,7 +3673,7 @@
   function exportDcpPdf(tests, filename){
     if(!window.jspdf || !window.jspdf.jsPDF){ toast('PDF engine still loading â€” try again in a moment'); return; }
     if(!tests.length){ toast('No DCP tests to export yet'); return; }
-    var doc=new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:'landscape'});
+    var doc=new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:DCP_PORTRAIT?'portrait':'landscape'});
     applyScale(doc);
     var split=dcpPageSplit(tests.length,DCP_PER_PAGE), from=0;
     for(var p=0;p<split.length;p++){
@@ -4968,7 +5011,7 @@
       if(!ok){ toast('PDF engine could not load - check your connection and try again'); return; }
       setTimeout(function(){
         try{
-          var doc=new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:'landscape'});
+          var doc=new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:DCP_PORTRAIT?'portrait':'landscape'});
           applyScale(doc);
           var split=dcpPageSplit(tests.length,DCP_PER_PAGE), from=0;
           for(var p=0;p<split.length;p++){
